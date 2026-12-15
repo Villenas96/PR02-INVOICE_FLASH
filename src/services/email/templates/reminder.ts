@@ -45,7 +45,16 @@ export function renderPaymentReminder(
     subject: `Recordatorio de pago: factura ${input.documentNumber}`,
     text: input.publicUrl ? `${text}\n\nVer factura: ${input.publicUrl}` : text,
     html: renderEmailLayout({
+      senderName: input.issuerName,
+      eyebrow: "Recordatorio",
       title: "Recordatorio de pago",
+      summary: [
+        { label: "Factura", value: input.documentNumber },
+        ...(input.dueDate
+          ? [{ label: "Vencimiento", value: spanishDate(input.dueDate) }]
+          : []),
+        { label: "Pendiente", value: amount, emphasis: true },
+      ],
       bodyHtml: [intro, how]
         .filter(Boolean)
         .map((block) => paragraph(block))

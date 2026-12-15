@@ -1,5 +1,4 @@
 import {
-  escapeHtml,
   paragraph,
   type RenderedEmail,
   renderEmailLayout,
@@ -52,7 +51,8 @@ export function renderAdvisorExport(input: {
     text: `${text}\n\nDescargar: ${input.downloadUrl}`,
     html: renderEmailLayout({
       title: "Documentación para tu gestoría",
-      bodyHtml: `${paragraph(text)}<p style="margin:0 0 24px;color:#71717a;font-size:13px">${escapeHtml("Enviado desde FACTUM.")}</p>`,
+      eyebrow: "Gestoría",
+      bodyHtml: paragraph(text),
       action: { label: "Descargar", url: input.downloadUrl },
     }),
   };

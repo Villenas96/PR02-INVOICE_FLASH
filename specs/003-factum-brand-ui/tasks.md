@@ -133,15 +133,15 @@ description: "Task list for 003-factum-brand-ui"
 - [x] T041 [US6] Add a content-parity unit test in `tests/unit/pdf-template.test.ts` that renders each document type and checks every field/legal text present today is still extracted (SC-009); update the producer expectation to «FACTUM»
 - [x] T042 [US6] Add dependency `@pdf-lib/fontkit` with pnpm and vendor Nunito TTF (Regular, Bold, ExtraBold) under `src/services/pdf/fonts/` with the OFL licence
 - [x] T043 [US6] Redraw `src/services/pdf/render.ts` per the «Documento A4» board (turquoise top band, issuer block with logo or initials badge, type + number, emisor/cliente, three key-data cells by type, line table with graphite rule, totals with graphite total, payment box, notes, footer «Página x de y»; compact header on extra pages), embedding Nunito with subset and falling back to Helvetica
-- [ ] T044 [US6] Rewrite `src/services/email/templates/layout.ts` as the 600 px table layout of the «Correo» board (issuer or FACTUM header, context chip, heading, summary rows, single primary button, footer) with inline styles
-- [ ] T045 [P] [US6] Adapt `src/services/email/templates/document.ts`, `reminder.ts`, `auth.ts`, `advisor.ts`, `billing.ts` to the new layout parts with the canvas copy, keeping subjects unless the canvas rewrites them
-- [ ] T046 [P] [US6] Unit test `tests/unit/email-layout.test.ts`: each template renders one primary button, a brand footer and alt text on the logo
+- [x] T044 [US6] Rewrite `src/services/email/templates/layout.ts` as the 600 px table layout of the «Correo» board (issuer or FACTUM header, context chip, heading, summary rows, single primary button, footer) with inline styles
+- [x] T045 [P] [US6] Adapt `src/services/email/templates/document.ts`, `reminder.ts`, `auth.ts`, `advisor.ts`, `billing.ts` to the new layout parts with the canvas copy, keeping subjects unless the canvas rewrites them
+- [x] T046 [P] [US6] Unit test `tests/unit/email-layout.test.ts`: each template renders one primary button, a brand footer and alt text on the logo
 
 ---
 
 ## Phase 9: Polish & cross-cutting
 
-- [ ] T047 Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and fix findings
+- [x] T047 Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and fix findings
 - [ ] T048 [P] Adjust e2e selectors that depended on old text/roles in `tests/e2e/*.spec.ts` (keep existing `data-testid`)
 - [ ] T049 Walk through `specs/003-factum-brand-ui/quickstart.md` and record results
 

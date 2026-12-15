@@ -34,11 +34,17 @@ export function renderDocumentEmailTemplate(input: {
     subject: `${input.issuerLegalName}: ${noun} ${input.fullNumber}`,
     text: `${introduction}${customBlock}\n\nVer documento: ${input.shareUrl}`,
     html: renderEmailLayout({
+      senderName: input.issuerLegalName,
+      eyebrow: noun,
       title: input.fullNumber,
       bodyHtml: [
         paragraph(introduction),
         ...(input.customMessage ? [paragraph(input.customMessage)] : []),
       ].join("\n        "),
+      summary: [
+        { label: "Número", value: input.fullNumber },
+        { label: "Importe", value: input.totalFormatted, emphasis: true },
+      ],
       action: { label: "Ver documento", url: input.shareUrl },
       footnote: `Para cualquier duda sobre este documento, responde a este correo y le llegará a ${input.issuerLegalName}.`,
     }),
