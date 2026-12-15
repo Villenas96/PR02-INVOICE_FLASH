@@ -6,13 +6,13 @@
 
 **Status**: Draft
 
-**Input**: User description: "Rediseño visual de la interfaz de FACTUM según el Mini Brand Book (noviembre 2026) y el diseño de referencia en el lienzo https://claude.ai/artifact/TYegKGHwbVe75qt9gSu27z. Aplicar identidad: paleta Marfil #F5F3EE (fondo), blanco (superficies), Turquesa #20B8A6 (relleno de acción principal con texto grafito), turquesa texto #0B7468 (enlaces/etiquetas, AA), turquesa suave #DDF4F0, Grafito #252A34 (texto y bloques de confianza); tipografía Nunito (400–900, cifras tabulares); radios 12 px controles / 22 px tarjetas; logo (símbolo + wordmark) y mascota extraídos del brand book. Pantallas: shell de la app, Resumen/panel de cobros, editor de documento, onboarding/bienvenida, pantallas de auth. Chips de estado de cobro con colores AA. Reglas de mascota. Tono cercano, de tú. Sin cambios de lógica de negocio, datos ni API; WCAG 2.1 AA; el PDF de factura queda fuera de alcance. El nombre de producto visible pasa a ser FACTUM."
+**Input**: User description: "Rediseño visual de la interfaz de FACTUM según el Mini Brand Book (noviembre 2026) y el diseño de referencia en el lienzo https://claude.ai/artifact/TYegKGHwbVe75qt9gSu27z. Aplicar identidad: paleta Marfil #F5F3EE (fondo), blanco (superficies), Turquesa #20B8A6 (relleno de acción principal con texto grafito), turquesa texto #0B7468 (enlaces/etiquetas, AA), turquesa suave #DDF4F0, Grafito #252A34 (texto y bloques de confianza); tipografía Nunito (400–900, cifras tabulares); radios 12 px controles / 22 px tarjetas; logo (símbolo + wordmark) y mascota extraídos del brand book. Pantallas: shell de la app, Resumen/panel de cobros, editor de documento, onboarding/bienvenida, pantallas de auth. Chips de estado de cobro con colores AA. Reglas de mascota. Tono cercano, de tú. Sin cambios de lógica de negocio, datos ni API; WCAG 2.1 AA; el PDF de factura queda fuera de alcance [ampliado el 15/12/2026: PDF y correos entran en alcance, ver US6]. El nombre de producto visible pasa a ser FACTUM."
 
 ## Contexto
 
 FACTUM (antes "Invoice Flash") tiene ya un brand book conceptual (Mini Brand Book, noviembre 2026) con esencia ("Tú a lo tuyo. FACTUM al resto."), valores (simple, cercana, fiable), logotipo, paleta de tres colores, referencia tipográfica y una mascota con reglas de uso. La interfaz actual usa el aspecto neutro por defecto del sistema de componentes (grises, tipografía genérica) y todavía muestra "Invoice Flash" en varias pantallas.
 
-El diseño de referencia aprobado vive en el lienzo de diseño enlazado arriba, con cuatro tableros: **Resumen (panel de cobros)**, **Bienvenida / primeros pasos**, **Nueva factura** y **Sistema visual: tokens y componentes**. Esta especificación traslada esa identidad a toda la aplicación web sin tocar comportamiento, datos ni contratos.
+El diseño de referencia aprobado vive en el lienzo de diseño enlazado arriba. Tras la ampliación del 15/12/2026 cubre la app completa en cinco páginas: **App** (todas las rutas autenticadas: Resumen sencillo y Pro, documentos, detalle, editor, clientes, productos e importación, recurrentes, conciliación, exportar, ajustes, plan, pago completado, bienvenida y consentimiento de asistentes de IA), **Acceso y páginas públicas** (landing, entrar, registro, recuperar y restablecer contraseña, invitación de gestoría, enlace público), **Documentos generados** (PDF de factura, proforma, presupuesto, albarán y recibo; ocho correos), **Móvil** (390 px) y **Sistema y componentes** (tokens, barra lateral, panel de marca, documento A4, correo, estados y diálogos). Esta especificación traslada esa identidad a toda la aplicación, sus documentos y sus correos sin tocar comportamiento, datos ni contratos.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -100,6 +100,23 @@ Como persona que inicia sesión, se registra, recupera la contraseña, abre el e
 
 ---
 
+### User Story 6 - Documentos PDF y correos con la misma identidad (Priority: P6)
+
+Como autónomo, quiero que las facturas, proformas, presupuestos, albaranes y recibos que envío, y los correos que reciben mis clientes y mi gestoría, tengan un aspecto cuidado y coherente con la app, pero con mis datos como protagonistas.
+
+**Why this priority**: es lo que ve el cliente final; hasta ahora quedaba fuera. Va al final porque depende de los tokens (US1) y toca el generador de PDF.
+
+**Independent Test**: generar un PDF de cada tipo con los datos de ejemplo y enviar cada correo a un buzón de prueba; comparar con la página «Documentos generados» del lienzo y comprobar que el contenido (campos, importes, textos legales) es idéntico al de la versión anterior.
+
+**Acceptance Scenarios**:
+
+1. **Given** una factura emitida, **When** se genera su PDF, **Then** el emisor (logo o iniciales, nombre, NIF) encabeza el documento, el tipo y número aparecen arriba a la derecha, el total a pagar va en un bloque grafito y FACTUM no aparece salvo, como mucho, en una mención discreta.
+2. **Given** una proforma, **When** se genera su PDF, **Then** incluye de forma destacada «Documento sin validez fiscal de factura.».
+3. **Given** un recordatorio de cobro, **When** el cliente lo recibe, **Then** el correo lleva la marca del emisor, el importe pendiente, el vencimiento y un botón al enlace público; nunca la mascota.
+4. **Given** un correo de cuenta (verificar, recuperar, gestoría, plan), **When** se recibe, **Then** lleva el logotipo de FACTUM, un único botón principal turquesa con texto grafito y el pie de marca.
+
+---
+
 ### Edge Cases
 
 - **Estados vacíos** (sin facturas, sin clientes, sin productos, filtros sin resultados): usan un mensaje cercano con acción clara; la mascota puede aparecer solo en estados vacíos de "primeros pasos" (aún no hay datos), nunca en "filtros sin resultados" ni junto a importes.
@@ -111,6 +128,9 @@ Como persona que inicia sesión, se registra, recupera la contraseña, abre el e
 - **Preferencia de movimiento reducido**: no se añaden animaciones que no se puedan desactivar.
 - **Imágenes del logo/mascota sin cargar**: el nombre FACTUM sigue visible como texto y la mascota es decorativa (no transmite información).
 - **Modo oscuro del sistema operativo**: la app se muestra en su tema claro de marca (ver supuestos).
+- **PDF de varias páginas**: la cabecera del emisor se repite en formato compacto, los totales y el bloque de pago van solo al final y el pie muestra «Página x de y».
+- **Emisor sin logo**: el PDF, el enlace público y los correos muestran un distintivo con sus iniciales sobre grafito.
+- **Clientes de correo sin fuentes web ni imágenes**: el correo se lee completo con la tipografía de reserva y con las imágenes bloqueadas (texto alternativo en el logo).
 
 ## Requirements *(mandatory)*
 
@@ -161,6 +181,15 @@ Como persona que inicia sesión, se registra, recupera la contraseña, abre el e
 - **FR-023**: El rediseño MUST NOT cambiar reglas de negocio, cálculos, permisos, datos almacenados, rutas ni contratos de API; cualquier flujo debe tener los mismos pasos que antes.
 - **FR-024**: Todas las pantallas rediseñadas MUST cumplir WCAG 2.1 AA (contraste 4,5:1 en texto normal y 3:1 en texto grande y componentes, navegación por teclado, etiquetas en formularios).
 
+**Documentos generados y correos**
+
+- **FR-025**: Los PDF de los cinco tipos de documento MUST seguir la plantilla A4 del lienzo: franja turquesa superior, emisor arriba a la izquierda, tipo y número arriba a la derecha, bloques Emisor/Cliente, fila de tres fechas o datos clave según el tipo, tabla de líneas con cabecera grafito, totales con bloque grafito, bloque de pago sobre marfil, observaciones y pie con datos del emisor y «Página x de y».
+- **FR-026**: El contenido de los PDF (campos, textos legales, importes, orden de los datos fiscales, aviso de proforma, «Válido hasta», «Fecha de pago», «Factura relacionada», «Importe cobrado») MUST ser el mismo que genera hoy la aplicación; el rediseño solo cambia la presentación.
+- **FR-027**: Los PDF MUST priorizar la identidad del emisor; la marca FACTUM no aparece en el cuerpo del documento y la mascota nunca aparece en un PDF.
+- **FR-028**: Los correos MUST usar una única plantilla de 600 px: cabecera con la marca correspondiente (la del emisor en correos al cliente final, la de FACTUM en correos de cuenta), etiqueta de contexto, titular, resumen de datos clave cuando existan, un único botón principal y pie de marca. Los correos al cliente final dicen «Enviado con FACTUM» de forma discreta.
+- **FR-029**: La landing pública (`/`) MUST seguir el tablero «Página de inicio» del lienzo, con los precios del plan leídos de la configuración existente (nunca escritos a mano).
+- **FR-030**: El enlace público del documento MUST mostrar el documento A4, un resumen con importe y estado de cobro, y las instrucciones de pago con acción de copiar IBAN, tanto en escritorio como a 390 px.
+
 ### Key Entities
 
 - **Token de marca**: valor con nombre (color, tipografía, radio, sombra, espaciado) que define el aspecto; fuente única para toda la interfaz.
@@ -173,20 +202,22 @@ Como persona que inicia sesión, se registra, recupera la contraseña, abre el e
 
 - **SC-001**: El 100 % de las pantallas web de la aplicación muestra el nombre FACTUM y ninguna muestra "Invoice Flash".
 - **SC-002**: 0 infracciones de accesibilidad graves o críticas en la revisión automática de las pantallas rediseñadas, y todo el texto supera 4,5:1 (3:1 si es grande).
-- **SC-003**: Las cinco pantallas de referencia (Resumen, Bienvenida, Nueva factura, Login y Sistema visual) coinciden con el lienzo en colores, tipografía, radios y jerarquía según revisión del propietario del producto.
+- **SC-003**: Todas las pantallas, PDF y correos del lienzo coinciden con su tablero en colores, tipografía, radios y jerarquía según revisión del propietario del producto.
 - **SC-004**: Crear y emitir una factura requiere el mismo número de pasos que antes del rediseño (ni uno más).
 - **SC-005**: Todas las pantallas son usables a 390 px de ancho sin desplazamiento horizontal de página.
 - **SC-006**: Ninguna pantalla con importes, IVA o vencidos muestra la mascota (verificable recorriendo las vistas).
 - **SC-007**: En una prueba con al menos 5 autónomos, al menos 4 identifican en menos de 5 segundos cuánto tienen vencido al abrir el Resumen.
 - **SC-008**: La primera visualización de las pantallas principales no empeora de forma perceptible respecto a la versión actual (mismo orden de magnitud de tiempo de carga).
+- **SC-009**: Para un mismo documento, el texto extraído del PDF nuevo contiene todos los datos del PDF anterior (comparación automática de campos).
+- **SC-010**: Los ocho correos se leen completos y con el botón visible en los principales clientes de correo de escritorio y móvil, también con imágenes bloqueadas.
 
 ## Assumptions
 
-- El lienzo de diseño enlazado es la referencia visual aprobada; donde el lienzo no cubra una pantalla (clientes, productos, ajustes, recurrentes, conciliación, exportaciones, facturación), se aplican los mismos tokens y componentes sin rediseñar su disposición.
+- El lienzo de diseño enlazado es la referencia visual aprobada y cubre todas las rutas; si aparece una pantalla nueva no dibujada, hereda los tokens y componentes del tablero «Sistema y componentes».
 - La interfaz es solo de tema claro: el brand book no define una versión oscura, así que la app no cambia a tema oscuro por la preferencia del sistema operativo.
-- El PDF de las facturas queda fuera de alcance (es un documento del emisor y tiene requisitos fiscales); los metadatos internos del PDF pueden actualizar el nombre del productor sin cambiar su aspecto.
-- Los correos transaccionales solo cambian el nombre a FACTUM; su rediseño visual queda para otra iniciativa.
+- El PDF entra en alcance (ampliación del 15/12/2026) solo en su presentación: los datos y textos legales no cambian. Los PDF ya generados y guardados en caché se conservan tal cual; el nuevo diseño se aplica a los que se generen después del despliegue.
+- Los correos transaccionales entran en alcance con la plantilla común del lienzo; sus asuntos y textos solo cambian donde el lienzo los reescribe en el tono de marca.
 - Los recursos de marca (logo, símbolo, mascota) se obtienen del brand book en la mejor resolución disponible; si la marca entrega versiones vectoriales más adelante, se sustituirán sin cambiar la especificación.
 - Nunito se considera la tipografía de interfaz (el brand book la cita como referencia, no como fuente exacta del logotipo; el wordmark se usa como imagen).
 - Los datos de ejemplo que aparecen en el lienzo (clientes, importes, "Estudio Norte") son ilustrativos y no forman parte del producto.
-- La landing pública (`/`) solo recibe marca y nombre; un rediseño de marketing queda fuera de alcance.
+- La landing pública (`/`) se rediseña según el lienzo; los precios aparecen como `[PRECIO]` en el lienzo porque se leen de la configuración de planes.

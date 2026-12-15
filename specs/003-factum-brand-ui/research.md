@@ -76,7 +76,7 @@
 
 ## R9. Nombre de producto
 
-- **Decision**: `src/lib/brand.ts` exporta `BRAND_NAME = "FACTUM"` y `BRAND_TAGLINE = "Tú a lo tuyo. FACTUM al resto."`. Se usa en `metadata` (título con plantilla `%s · FACTUM`), shell, auth, landing, enlace público, aceptación de gestoría, `feature-upsell.tsx`, `EMAIL_BRAND` de `email/templates/layout.ts` y `appName` de `lib/auth.ts`. Los metadatos internos del PDF (`setProducer` etc.) **no** se tocan (PDF fuera de alcance; su test sigue igual).
+- **Decision**: `src/lib/brand.ts` exporta `BRAND_NAME = "FACTUM"` y `BRAND_TAGLINE = "Tú a lo tuyo. FACTUM al resto."`. Se usa en `metadata` (título con plantilla `%s · FACTUM`), shell, auth, landing, enlace público, aceptación de gestoría, `feature-upsell.tsx`, `EMAIL_BRAND` de `email/templates/layout.ts` y `appName` de `lib/auth.ts`. Los metadatos internos del PDF (`setProducer` etc.) se tocan en el incremento 6, junto con su test (ver R12).
 - **Rationale**: FR-008 y SC-001 en un solo lugar. El brand book escribe la marca en mayúsculas en el texto corrido («FACTUM ayuda a autónomos…»).
 - **Alternatives considered**: mantener «Factum» en correos — incoherente con la UI.
 
@@ -99,7 +99,21 @@
   2. **Indicador de foco**: el turquesa `#20B8A6` da 2,48:1 sobre blanco. El foco es un contorno de 2 px en turquesa texto `#0B7468` (5,66:1) más el halo `#DDF4F0` como refuerzo decorativo.
 - **Rationale**: FR-007 y FR-024 prevalecen sobre la fidelidad píxel a píxel; el aspecto sigue siendo turquesa. El tablero «Sistema visual» del lienzo se actualizará con estos dos valores.
 
+3. **Enlaces con aspecto de botón dentro de bloques grafito**: el color de enlace sobre grafito no debe heredarse en un botón principal (turquesa); el texto del botón queda siempre en `#1B1F27`. Detectado en la revisión del lienzo (landing, plan Pro).
+
+## R12. PDF con la identidad de marca (incremento 6)
+
+- **Decision**: mantener `pdf-lib` y dibujar la plantilla A4 del lienzo; incrustar Nunito (Regular, Bold, ExtraBold) con `@pdf-lib/fontkit` y subconjunto de glifos; colores de `src/lib/brand.ts` convertidos a RGB 0–1; la cabecera del emisor usa su logo si existe y, si no, un distintivo grafito con sus iniciales. La caché en R2 no se invalida: los PDF existentes se conservan y los nuevos salen con el diseño nuevo.
+- **Rationale**: el lienzo usa Nunito en el documento; sin fontkit, pdf-lib solo ofrece las 14 fuentes estándar. El contenido no cambia (FR-026), así que la inmutabilidad de los documentos emitidos no se ve afectada.
+- **Alternatives considered**: renderizar HTML a PDF con un navegador — no disponible en Workers y mucho más caro; seguir con Helvetica — válido como reserva, pero rompe la coherencia con la app.
+
+## R13. Correos (incremento 7)
+
+- **Decision**: una plantilla común en `layout.ts` con tablas de 600 px y estilos en línea, Nunito con reserva a la tipografía del sistema, logo como imagen alojada con texto alternativo, botón principal turquesa con texto `#1B1F27`. Los correos al cliente final llevan la marca del emisor y «Enviado con FACTUM» en el pie.
+- **Rationale**: compatibilidad amplia con clientes de correo; coherencia con el componente «Correo» del lienzo.
+- **Alternatives considered**: una librería de plantillas de correo (MJML, React Email) — añade dependencia y paso de compilación para ocho plantillas sencillas.
+
 ## R11. Coste y rendimiento
 
-- **Decision**: sin servicios nuevos ni dependencias nuevas (Nunito autoalojada, iconos de `lucide-react` ya instalada). Peso añadido estimado: ~60–80 KB de fuente (woff2, cacheada) + < 100 KB de imágenes cacheadas con `Cache-Control` de estáticos. Coste mensual incremental: 0 € a volumen actual y a 10x (estáticos servidos por Cloudflare).
+- **Decision**: sin servicios nuevos; única dependencia nueva `@pdf-lib/fontkit` (incremento 6) (Nunito autoalojada, iconos de `lucide-react` ya instalada). Peso añadido estimado: ~60–80 KB de fuente (woff2, cacheada) + < 100 KB de imágenes cacheadas con `Cache-Control` de estáticos. Coste mensual incremental: 0 € a volumen actual y a 10x (estáticos servidos por Cloudflare).
 - **Rationale**: Principio IV; SC-008.

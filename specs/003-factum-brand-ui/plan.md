@@ -12,7 +12,7 @@ Aplicar la identidad del Mini Brand Book de FACTUM a toda la aplicación web sin
 
 **Language/Version**: TypeScript 5 `strict`, React 19, Next.js 16 App Router
 
-**Primary Dependencies**: Tailwind CSS 4 + shadcn/ui (tokens en `src/app/globals.css`), `next/font/google` (Nunito autoalojada), `lucide-react` (ya instalada). **Sin dependencias nuevas.**
+**Primary Dependencies**: Tailwind CSS 4 + shadcn/ui (tokens en `src/app/globals.css`), `next/font/google` (Nunito autoalojada), `lucide-react` (ya instalada). **Una dependencia nueva** en el incremento 6: `@pdf-lib/fontkit` (MIT) para incrustar Nunito en los PDF (ver research R12).
 
 **Storage**: N/A (sin cambios de esquema ni migraciones)
 
@@ -24,9 +24,9 @@ Aplicar la identidad del Mini Brand Book de FACTUM a toda la aplicación web sin
 
 **Performance Goals**: sin regresión perceptible en primera visualización (SC-008); fuente con `display: swap` y métricas de reserva; imágenes con tamaño explícito (CLS 0)
 
-**Constraints**: WCAG 2.1 AA; usable a 390 px sin scroll horizontal; mismos pasos en flujos críticos; ningún cambio en API, BD, colas, PDF
+**Constraints**: WCAG 2.1 AA; usable a 390 px sin scroll horizontal; mismos pasos en flujos críticos; ningún cambio en API, BD ni colas; en PDF y correos solo cambia la presentación (mismos datos, mismos textos legales, mismos asuntos salvo los reescritos en el lienzo)
 
-**Scale/Scope**: ~25 páginas en `src/app`, ~20 componentes `ui/*`, 5 pantallas con diseño específico (Resumen, editor, onboarding, auth, sistema), el resto solo hereda tokens
+**Scale/Scope**: ~25 páginas en `src/app`, ~20 componentes `ui/*`, todas las rutas tienen tablero en el lienzo (página App, Acceso, Móvil), más 5 plantillas de PDF y 8 correos (página Documentos generados)
 
 ## Constitution Check
 
@@ -108,7 +108,7 @@ tests/
     └── *.spec.ts               # selectores ajustados solo si dependían de texto/rol cambiado
 ```
 
-**Structure Decision**: proyecto web único existente; todo el trabajo está en `src/app`, `src/components`, `src/lib/brand.ts` y `public/brand`. No se tocan `src/db/`, `src/app/api/`, `src/workers/` ni `src/services/pdf/`.
+**Structure Decision**: proyecto web único existente; todo el trabajo está en `src/app`, `src/components`, `src/lib/brand.ts` y `public/brand`. No se tocan `src/db/`, `src/app/api/` ni `src/workers/`. Desde el incremento 6 se modifican `src/services/pdf/render.ts` y `template.ts` (solo dibujo) y `src/services/email/templates/*` (solo HTML/texto).
 
 ## Entrega por incrementos
 
@@ -118,9 +118,11 @@ Cada incremento deja la app desplegable y corresponde a una historia de la spec:
 2. **Shell y Resumen (US2, P2)**: `AppSidebar`/`AppTopbar`/`MobileNav`, `PaymentStatusBadge` en todas las vistas, Resumen con KPI y tabla del lienzo.
 3. **Editor (US3, P3)**: cabecera, tarjetas, bloque de totales grafito, aviso de inmutabilidad, para todos los tipos de documento.
 4. **Onboarding y mascota (US4, P4)**: `Mascot`, wizard, tarjeta de primeros pasos, estados vacíos iniciales, mensaje de primera factura; prueba de lista blanca.
-5. **Auth y públicas (US5, P5)**: login/registro/recuperación, enlace público, aceptación de gestoría, landing.
+5. **Auth y públicas (US5, P5)**: login/registro/recuperación con el panel de marca común, enlace público (escritorio y móvil), aceptación de gestoría, landing.
+6. **PDF (US6, P6)**: nueva maquetación A4 en `src/services/pdf/render.ts` según el componente «Documento A4» del lienzo, para los cinco tipos; Nunito incrustada con fontkit (Helvetica de reserva); prueba de paridad de contenido (SC-009) que extrae el texto del PDF antes y después.
+7. **Correos (US6, P6)**: plantilla común en `layout.ts` (600 px, tablas y estilos en línea) según el componente «Correo»; ocho variantes del lienzo; prueba de que cada plantilla tiene un solo botón principal, pie de marca y texto alternativo en el logo.
 
-Tras el incremento 1 se actualiza el tablero «Sistema visual» del lienzo con los dos valores ajustados por accesibilidad (borde de campos y foco).
+El tablero «Sistema visual» del lienzo ya recoge los dos valores ajustados por accesibilidad (borde de campos y foco).
 
 ## Riesgos
 
@@ -130,6 +132,9 @@ Tras el incremento 1 se actualiza el tablero «Sistema visual» del lienzo con l
 | Selectores e2e basados en texto («Invoice Flash», «Nuevo») | Buscar y ajustar en el incremento correspondiente; preferir roles accesibles |
 | Arte del logo raster (extraído del PDF) pierde nitidez en pantallas densas | Tamaños de uso ≤ mitad de la resolución del fichero; sustituir por SVG cuando la marca lo entregue |
 | Diferencias del lienzo con pantallas no diseñadas | Solo heredan tokens y componentes; cualquier rediseño adicional se especifica aparte |
+| La maquetación nueva del PDF pierde o reordena un dato fiscal | Prueba de paridad de texto (SC-009) sobre los cinco tipos y un documento de varias páginas |
+| Peso del PDF al incrustar Nunito | Subconjunto de glifos con fontkit; si el PDF supera 2× el tamaño actual, se usa Helvetica |
+| Clientes de correo que ignoran CSS moderno | Maquetación con tablas y estilos en línea; botón como enlace con fondo sólido; revisión en buzones de prueba (SC-010) |
 
 ## Complexity Tracking
 
