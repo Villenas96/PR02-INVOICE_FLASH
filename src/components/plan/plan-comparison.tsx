@@ -240,7 +240,7 @@ export function PlanComparison({
                     <li key={feature} className="flex gap-2">
                       <CheckIcon
                         aria-hidden="true"
-                        className="mt-0.5 size-4 shrink-0 text-primary"
+                        className="mt-0.5 size-4 shrink-0 text-brand-ink"
                       />
                       <span>{feature}</span>
                     </li>

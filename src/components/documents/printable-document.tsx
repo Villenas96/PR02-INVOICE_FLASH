@@ -94,7 +94,7 @@ function PartyBlock({
         {heading}
       </h2>
       <address className="space-y-0.5 text-sm not-italic">
-        <p className="font-medium">{party.name}</p>
+        <p className="font-extrabold">{party.name}</p>
         {party.taxId ? <p>NIF: {party.taxId}</p> : null}
         {party.address ? (
           <p className="whitespace-pre-line">{party.address}</p>
@@ -114,15 +114,19 @@ export function PrintableDocument({ data }: { data: PrintableDocumentData }) {
   const notes = data.notes?.trim();
 
   return (
-    <article className="mx-auto max-w-3xl space-y-8 bg-background p-6 text-foreground print:max-w-none print:p-0">
+    <article className="mx-auto max-w-3xl space-y-8 overflow-hidden bg-card p-6 pt-0 text-foreground sm:p-8 sm:pt-0 print:max-w-none print:p-0">
+      <div
+        aria-hidden="true"
+        className="-mx-6 h-2 bg-primary sm:-mx-8 print:mx-0"
+      />
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm text-muted-foreground">{title}</p>
+          <p className="eyebrow">{title}</p>
           <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
             {data.fullNumber ?? "Borrador"}
           </h1>
           {data.status === "voided" ? (
-            <p className="mt-1 font-medium text-destructive">Anulado</p>
+            <p className="mt-1 font-extrabold text-destructive">Anulado</p>
           ) : null}
           {data.documentType === "proforma" ||
           data.documentType === "quote" ||
@@ -132,7 +136,7 @@ export function PrintableDocument({ data }: { data: PrintableDocumentData }) {
             </p>
           ) : null}
         </div>
-        <dl className="text-right text-sm">
+        <dl className="text-right text-sm font-semibold">
           <dt className="text-muted-foreground">Fecha de emisión</dt>
           <dd>{formattedDate(data.issueDate)}</dd>
           {data.documentType === "quote" && data.validUntil ? (
@@ -160,12 +164,12 @@ export function PrintableDocument({ data }: { data: PrintableDocumentData }) {
 
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b text-left text-muted-foreground">
-            <th className="py-2 font-medium">Concepto</th>
-            <th className="py-2 text-right font-medium">Cantidad</th>
-            <th className="py-2 text-right font-medium">Precio</th>
-            <th className="py-2 text-right font-medium">Impuesto</th>
-            <th className="py-2 text-right font-medium">Total</th>
+          <tr className="border-b-2 border-secondary text-left text-xs tracking-[0.08em] text-muted-foreground uppercase">
+            <th className="py-2 font-extrabold">Concepto</th>
+            <th className="py-2 text-right font-extrabold">Cantidad</th>
+            <th className="py-2 text-right font-extrabold">Precio</th>
+            <th className="py-2 text-right font-extrabold">Impuesto</th>
+            <th className="py-2 text-right font-extrabold">Total</th>
           </tr>
         </thead>
         <tbody>
@@ -196,7 +200,7 @@ export function PrintableDocument({ data }: { data: PrintableDocumentData }) {
                   {line.taxName} {Number(line.taxRate).toLocaleString("es-ES")}{" "}
                   %
                 </td>
-                <td className="py-2 text-right font-medium">
+                <td className="py-2 text-right font-extrabold tabular-nums">
                   {formatEur(createCents(line.lineTotalCents))}
                 </td>
               </tr>
@@ -230,16 +234,20 @@ export function PrintableDocument({ data }: { data: PrintableDocumentData }) {
             <span>-{formatEur(createCents(data.retentionCents))}</span>
           </div>
         ) : null}
-        <div className="flex justify-between gap-4 border-t pt-2 text-base font-extrabold">
-          <span>Total</span>
-          <span>{formatEur(createCents(data.totalCents))}</span>
+        <div className="mt-2 flex items-baseline justify-between gap-4 rounded-xl bg-secondary px-4 py-3 text-secondary-foreground print:border print:border-secondary print:bg-transparent print:text-foreground">
+          <span className="text-xs font-extrabold tracking-[0.12em] uppercase">
+            Total
+          </span>
+          <span className="text-xl font-black tabular-nums">
+            {formatEur(createCents(data.totalCents))}
+          </span>
         </div>
       </section>
 
       {data.documentType === "invoice" ? (
         <section
           aria-labelledby="payment-title"
-          className="space-y-1 rounded-lg border p-4 text-sm"
+          className="space-y-1 rounded-xl border border-[#BFE9E1] bg-accent p-4 text-sm print:bg-transparent"
         >
           <h2 id="payment-title" className="font-extrabold">
             Pago
@@ -275,7 +283,7 @@ export function PrintableDocument({ data }: { data: PrintableDocumentData }) {
       {notes ? (
         <section
           aria-labelledby="observations-title"
-          className="rounded-lg border p-4 text-sm"
+          className="rounded-xl border border-border p-4 text-sm"
         >
           <h2 id="observations-title" className="font-extrabold">
             Observaciones

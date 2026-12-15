@@ -10,6 +10,7 @@ import { describe, expect, it } from "vitest";
 const ALLOWED = new Set([
   "src/components/brand/mascot.tsx",
   "src/components/onboarding/onboarding-wizard.tsx",
+  "src/app/(app)/onboarding/page.tsx",
   "src/components/onboarding-banner.tsx",
   "src/components/empty-state.tsx",
   "src/app/page.tsx",

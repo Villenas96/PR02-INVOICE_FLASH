@@ -58,11 +58,11 @@ description: "Task list for 003-factum-brand-ui"
 
 **Independent Test**: recorrer las rutas principales; no aparece «Invoice Flash», los chips de cobro son los del lienzo y el contraste pasa axe.
 
-- [ ] T016 [US1] Replace every visible «Invoice Flash»/«Factum» product name with `BRAND_NAME` in `src/app/page.tsx`, `src/app/(app)/layout.tsx`, `src/components/auth/auth-form.tsx`, `src/app/advisor/**`, `src/app/d/[token]/page.tsx`, `src/components/plan/feature-upsell.tsx`, `src/lib/auth.ts` (`appName`) and `src/services/email/templates/layout.ts` (`EMAIL_BRAND`)
-- [ ] T017 [US1] Update `tests/unit/email-branding.test.ts` to expect «FACTUM»
-- [ ] T018 [US1] Replace local status→Badge maps with `PaymentStatusBadge` in `src/components/dashboard/dashboard-view.tsx`, `src/components/dashboard/simple-home.tsx`, `src/components/dashboard/pro-dashboard.tsx`, `src/components/documents/document-list.tsx`, `src/components/documents/document-detail.tsx`, `src/components/clients/client-detail.tsx`
-- [ ] T019 [P] [US1] Use brand tokens (no hard-coded greys) and `Card` in `src/components/recurring/*`, `src/components/exports/*`, `src/components/reconciliation/*`, `src/components/catalog/*`, `src/components/settings/*`
-- [ ] T020 [US1] Add `tests/e2e/brand-ui.spec.ts`: main routes contain «FACTUM», never «Invoice Flash», pass axe WCAG 2.1 AA and have no horizontal overflow on the `mobile` project
+- [x] T016 [US1] Replace every visible «Invoice Flash»/«Factum» product name with `BRAND_NAME` in `src/app/page.tsx`, `src/app/(app)/layout.tsx`, `src/components/auth/auth-form.tsx`, `src/app/advisor/**`, `src/app/d/[token]/page.tsx`, `src/components/plan/feature-upsell.tsx`, `src/lib/auth.ts` (`appName`) and `src/services/email/templates/layout.ts` (`EMAIL_BRAND`)
+- [x] T017 [US1] Update `tests/unit/email-branding.test.ts` to expect «FACTUM»
+- [x] T018 [US1] Replace local status→Badge maps with `PaymentStatusBadge` in `src/components/dashboard/dashboard-view.tsx`, `src/components/dashboard/simple-home.tsx`, `src/components/dashboard/pro-dashboard.tsx`, `src/components/documents/document-list.tsx`, `src/components/documents/document-detail.tsx`, `src/components/clients/client-detail.tsx`
+- [x] T019 [P] [US1] Use brand tokens (no hard-coded greys) and `Card` in `src/components/recurring/*`, `src/components/exports/*`, `src/components/reconciliation/*`, `src/components/catalog/*`, `src/components/settings/*`
+- [x] T020 [US1] Add `tests/e2e/brand-ui.spec.ts`: main routes contain «FACTUM», never «Invoice Flash», pass axe WCAG 2.1 AA and have no horizontal overflow on the `mobile` project
 
 **Checkpoint**: MVP — toda la app luce FACTUM con chips y contraste correctos.
 
@@ -74,14 +74,14 @@ description: "Task list for 003-factum-brand-ui"
 
 **Independent Test**: abrir el Resumen con facturas en los cuatro estados y compararlo con el tablero «Resumen».
 
-- [ ] T021 [P] [US2] Move `isActive` into `src/lib/navigation.ts` as a pure function and extend `tests/unit/navigation.test.ts`
-- [ ] T022 [US2] Create `src/components/navigation/app-sidebar.tsx` (logo, «Nueva factura» + «Otros documentos» menu, primary links, «Más» section, plan card; hides write actions when `readOnly`)
-- [ ] T023 [US2] Create `src/components/navigation/mobile-nav.tsx` (menu button with `aria-expanded`, side dialog with focus trap, closes on Escape/route change)
-- [ ] T024 [US2] Create `src/components/navigation/app-topbar.tsx` (breadcrumb «FACTUM / empresa», `CompanySwitcher`, `NotificationBell`, `MobileNav` under 1024 px)
-- [ ] T025 [US2] Rewrite the shell in `src/app/(app)/layout.tsx` to use sidebar + topbar and delete `src/components/navigation/app-nav.tsx`
-- [ ] T026 [US2] Restyle `src/components/plan/plan-indicator.tsx` as the sidebar plan card («n de m facturas este mes» + bar + upsell link)
-- [ ] T027 [US2] Restyle `src/components/dashboard/dashboard-view.tsx` per the «Resumen» board: KPI cards (cobrado, pendiente, vencido in graphite with reminder link), filters and table
-- [ ] T028 [P] [US2] Restyle `src/components/dashboard/simple-home.tsx` per «Inicio · interfaz sencilla» and `src/components/dashboard/pro-dashboard.tsx` + `pro-charts.tsx` per «Resumen · panel Pro» (chart colours from `--chart-*`)
+- [x] T021 [P] [US2] Move `isActive` into `src/lib/navigation.ts` as a pure function and extend `tests/unit/navigation.test.ts`
+- [x] T022 [US2] Create `src/components/navigation/app-sidebar.tsx` (logo, «Nueva factura» + «Otros documentos» menu, primary links, «Más» section, plan card; hides write actions when `readOnly`)
+- [x] T023 [US2] Create `src/components/navigation/mobile-nav.tsx` (menu button with `aria-expanded`, side dialog with focus trap, closes on Escape/route change)
+- [x] T024 [US2] Create `src/components/navigation/app-topbar.tsx` (breadcrumb «FACTUM / empresa», `CompanySwitcher`, `NotificationBell`, `MobileNav` under 1024 px)
+- [x] T025 [US2] Rewrite the shell in `src/app/(app)/layout.tsx` to use sidebar + topbar and delete `src/components/navigation/app-nav.tsx`
+- [x] T026 [US2] Restyle `src/components/plan/plan-indicator.tsx` as the sidebar plan card («n de m facturas este mes» + bar + upsell link)
+- [x] T027 [US2] Restyle `src/components/dashboard/dashboard-view.tsx` per the «Resumen» board: KPI cards (cobrado, pendiente, vencido in graphite with reminder link), filters and table
+- [x] T028 [P] [US2] Restyle `src/components/dashboard/simple-home.tsx` per «Inicio · interfaz sencilla» and `src/components/dashboard/pro-dashboard.tsx` + `pro-charts.tsx` per «Resumen · panel Pro» (chart colours from `--chart-*`)
 
 ---
 
@@ -91,10 +91,10 @@ description: "Task list for 003-factum-brand-ui"
 
 **Independent Test**: crear y emitir una factura con el mismo número de pasos; comparar con «Nueva factura».
 
-- [ ] T029 [US3] Restyle `src/components/documents/editor/invoice-editor.tsx`: sticky header (back, title, «borrador · el número se asigna al emitir», save state, preview, issue), section cards and right column with graphite «Total a cobrar» block and immutability notice
-- [ ] T030 [P] [US3] Restyle `src/components/documents/editor/invoice-lines.tsx`, `client-picker.tsx`, `catalog-picker.tsx` to the canvas line table and inputs
-- [ ] T031 [US3] Restyle `src/components/documents/document-detail.tsx` per «Detalle de documento» (header actions, snapshot cards, graphite payment card, share link card, history)
-- [ ] T032 [P] [US3] Restyle `src/components/documents/document-list.tsx` per «Documentos» (type tabs, status tabs, filters, row actions menu)
+- [x] T029 [US3] Restyle `src/components/documents/editor/invoice-editor.tsx`: sticky header (back, title, «borrador · el número se asigna al emitir», save state, preview, issue), section cards and right column with graphite «Total a cobrar» block and immutability notice
+- [x] T030 [P] [US3] Restyle `src/components/documents/editor/invoice-lines.tsx`, `client-picker.tsx`, `catalog-picker.tsx` to the canvas line table and inputs
+- [x] T031 [US3] Restyle `src/components/documents/document-detail.tsx` per «Detalle de documento» (header actions, snapshot cards, graphite payment card, share link card, history)
+- [x] T032 [P] [US3] Restyle `src/components/documents/document-list.tsx` per «Documentos» (type tabs, status tabs, filters, row actions menu)
 
 ---
 
@@ -104,9 +104,9 @@ description: "Task list for 003-factum-brand-ui"
 
 **Independent Test**: cuenta nueva → wizard con mascota; Resumen con tarjeta «n de 5»; ninguna vista con importes muestra la mascota.
 
-- [ ] T033 [US4] Restyle `src/components/onboarding/onboarding-wizard.tsx` per «Bienvenida» (tagline headline, step list with done/current/pending not only by colour, mascot with speech bubble)
-- [ ] T034 [US4] Restyle `src/components/onboarding-banner.tsx` as the compact first-steps card with mascot, progress bar and «Continuar»
-- [ ] T035 [P] [US4] Add initial empty states (no documents / clients / products) with `Mascot` and a primary action in `src/components/documents/document-list.tsx`, `src/components/clients/client-list.tsx`, `src/components/catalog/catalog-list.tsx`; filtered-empty states stay without mascot
+- [x] T033 [US4] Restyle `src/components/onboarding/onboarding-wizard.tsx` per «Bienvenida» (tagline headline, step list with done/current/pending not only by colour, mascot with speech bubble)
+- [x] T034 [US4] Restyle `src/components/onboarding-banner.tsx` as the compact first-steps card with mascot, progress bar and «Continuar»
+- [x] T035 [P] [US4] Add initial empty states (no documents / clients / products) with `Mascot` and a primary action in `src/components/documents/document-list.tsx`, `src/components/clients/client-list.tsx`, `src/components/catalog/catalog-list.tsx`; filtered-empty states stay without mascot
 
 ---
 
@@ -116,11 +116,11 @@ description: "Task list for 003-factum-brand-ui"
 
 **Independent Test**: recorrer las pantallas públicas; marca correcta, contraste AA y emisor prioritario en el enlace público.
 
-- [ ] T036 [P] [US5] Create `src/components/auth/auth-aside.tsx` (graphite brand panel: eyebrow, title, text, three values) and use it in `src/components/auth/auth-form.tsx` for login, register, forgot and reset password with per-page copy from the canvas
-- [ ] T037 [P] [US5] Restyle `src/components/advisor/accept-invitation.tsx` per «Invitación de gestoría»
-- [ ] T038 [P] [US5] Restyle `src/app/d/[token]/page.tsx` per «Enlace público» (issuer header, document, graphite summary card, how-to-pay card with copy IBAN, discreet «Enviado con FACTUM»; stacked on mobile)
-- [ ] T039 [P] [US5] Rebuild `src/app/page.tsx` landing per «Página de inicio» (hero with mascot, values, three steps, plans with prices read from plan config, FAQ, footer)
-- [ ] T040 [P] [US5] Restyle `src/components/oauth/consent-form.tsx` per «Conectar asistente de IA»
+- [x] T036 [P] [US5] Create `src/components/auth/auth-aside.tsx` (graphite brand panel: eyebrow, title, text, three values) and use it in `src/components/auth/auth-form.tsx` for login, register, forgot and reset password with per-page copy from the canvas
+- [x] T037 [P] [US5] Restyle `src/components/advisor/accept-invitation.tsx` per «Invitación de gestoría»
+- [x] T038 [P] [US5] Restyle `src/app/d/[token]/page.tsx` per «Enlace público» (issuer header, document, graphite summary card, how-to-pay card with copy IBAN, discreet «Enviado con FACTUM»; stacked on mobile)
+- [x] T039 [P] [US5] Rebuild `src/app/page.tsx` landing per «Página de inicio» (hero with mascot, values, three steps, plans with prices read from plan config, FAQ, footer)
+- [x] T040 [P] [US5] Restyle `src/components/oauth/consent-form.tsx` per «Conectar asistente de IA»
 
 ---
 

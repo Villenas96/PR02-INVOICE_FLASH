@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-
 import { CollectionMethodSettings } from "@/components/settings/collection-method-settings";
 import { CompanyProfileForm } from "@/components/settings/company-settings";
 import { LogoSettings } from "@/components/settings/logo-settings";
@@ -11,6 +10,7 @@ import type { CompanySettings } from "@/components/settings/types";
 import { Button } from "@/components/ui/button";
 import { apiRequest, jsonRequest } from "@/lib/api/client";
 import type { OnboardingProgress, OnboardingStep } from "@/lib/onboarding";
+import { cn } from "@/lib/utils";
 
 type WizardCompany = CompanySettings & { onboarding: OnboardingProgress };
 
@@ -32,28 +32,50 @@ function StepList({
   onSelect: (step: OnboardingStep) => void;
 }) {
   return (
-    <ol className="flex flex-wrap gap-2" aria-label="Pasos de la configuración">
-      {progress.steps.map((entry, index) => (
-        <li key={entry.step}>
-          <button
-            type="button"
-            onClick={() => onSelect(entry.step)}
-            aria-current={entry.step === selected ? "step" : undefined}
-            className="rounded-full border px-3 py-1 text-sm aria-[current=step]:border-foreground aria-[current=step]:font-medium"
-          >
-            {index + 1}. {entry.label}
-            <span className="sr-only">
-              {entry.status === "done"
-                ? " (hecho)"
-                : entry.status === "skipped"
-                  ? " (omitido)"
-                  : ""}
-            </span>
-            {entry.status === "done" ? " ✓" : ""}
-            {entry.status === "skipped" ? " –" : ""}
-          </button>
-        </li>
-      ))}
+    <ol className="space-y-2" aria-label="Pasos de la configuración">
+      {progress.steps.map((entry, index) => {
+        const current = entry.step === selected;
+        const done = entry.status === "done";
+        return (
+          <li key={entry.step}>
+            <button
+              type="button"
+              onClick={() => onSelect(entry.step)}
+              aria-current={current ? "step" : undefined}
+              className={cn(
+                "flex min-h-12 w-full items-center gap-3 rounded-xl border px-3 py-2 text-left text-sm font-bold transition-colors",
+                current
+                  ? "border-ring bg-accent text-accent-foreground"
+                  : "border-border bg-card hover:bg-surface-sunken",
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-black",
+                  done
+                    ? "bg-primary text-primary-foreground"
+                    : current
+                      ? "bg-secondary text-secondary-foreground"
+                      : "border border-input bg-card text-muted-foreground",
+                )}
+              >
+                {done ? "✓" : index + 1}
+              </span>
+              <span className="flex-1">{entry.label}</span>
+              <span className="text-xs font-extrabold text-muted-foreground">
+                {done
+                  ? "Hecho"
+                  : entry.status === "skipped"
+                    ? "Omitido"
+                    : current
+                      ? "Ahora"
+                      : "Pendiente"}
+              </span>
+            </button>
+          </li>
+        );
+      })}
     </ol>
   );
 }
@@ -152,7 +174,7 @@ function SampleStep({ onDone }: { onDone: () => void }) {
             href={url}
             target="_blank"
             rel="noreferrer"
-            className="text-sm underline"
+            className="text-sm font-bold text-brand-ink underline"
           >
             Abrir el ejemplo en una pestaña nueva
           </a>
@@ -257,11 +279,28 @@ export function OnboardingWizard() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-3">
-        <p className="text-sm font-medium" aria-live="polite">
-          {progress.label ?? `Paso ${index + 1} de ${progress.total}`}
-        </p>
+    <div className="grid items-start gap-6 lg:grid-cols-[18rem_1fr]">
+      <div className="space-y-4">
+        <div className="space-y-2">
+          <p className="text-sm font-extrabold" aria-live="polite">
+            {progress.label ?? `Paso ${index + 1} de ${progress.total}`}
+          </p>
+          <div
+            className="h-2 overflow-hidden rounded-full bg-muted"
+            role="progressbar"
+            aria-label="Progreso de la configuración"
+            aria-valuemin={0}
+            aria-valuemax={progress.total}
+            aria-valuenow={progress.resolved}
+          >
+            <div
+              className="h-full bg-primary transition-[width]"
+              style={{
+                width: `${(progress.resolved / Math.max(progress.total, 1)) * 100}%`,
+              }}
+            />
+          </div>
+        </div>
         <StepList
           progress={progress}
           selected={selected}
@@ -273,7 +312,7 @@ export function OnboardingWizard() {
         aria-labelledby="wizard-step-title"
         className="space-y-5 rounded-2xl border bg-card p-5 sm:p-6"
       >
-        <h2 id="wizard-step-title" className="text-xl font-extrabold">
+        <h2 id="wizard-step-title" className="text-2xl font-black">
           {STEP_TITLES[selected]}
         </h2>
 
@@ -295,7 +334,10 @@ export function OnboardingWizard() {
             Tus facturas se numeran solas, sin saltos, empezando por la serie
             por defecto. El número se reserva únicamente al emitir. Si necesitas
             otro prefijo o continuar una numeración anterior, cámbialo en{" "}
-            <Link className="underline" href="/settings">
+            <Link
+              className="font-bold text-brand-ink underline"
+              href="/settings"
+            >
               Ajustes
             </Link>{" "}
             antes de emitir.

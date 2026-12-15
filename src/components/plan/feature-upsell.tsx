@@ -123,7 +123,7 @@ function UpsellCard({
         {variant === "page" ? (
           <SparklesIcon
             aria-hidden="true"
-            className="mx-auto size-8 text-primary"
+            className="mx-auto size-8 text-brand-ink"
           />
         ) : null}
         <Heading
