@@ -208,6 +208,9 @@ function textStyle(element: PdfTextElement, fonts: FontSet) {
   }
 }
 
+/** Widest payment/notes box: one column of the A4 page. */
+const BOX_MAX_WIDTH = 247;
+
 /** Two-line «label / value» blocks whose label reads as a small heading. */
 const DATE_ROLES = new Set([
   "issue_date",
@@ -295,7 +298,8 @@ function drawTotals(
   const lines = normalizePdfText(element.text).split("\n");
   const right = page.getSize().width - 48;
   lines.forEach((line, index) => {
-    const y = element.y - index * 18;
+    // The template spaces breakdown rows 14pt apart and totals rows 18pt.
+    const y = element.y - index * (highlightLast ? 18 : 14);
     const isTotal = highlightLast && index === lines.length - 1;
     const [label = line, amount = ""] = line.split(/\s{2,}/);
     const font = pick(
@@ -351,16 +355,30 @@ function drawTextElement(
       : colors.text;
   const lines = normalizePdfText(element.text).split("\n");
 
+  // Payment and notes sit in a boxed column: shrink the text when a line is
+  // wider than the box so nothing spills out (content is never cut).
+  let size = style.size;
   if (element.role === "payment" || element.role === "notes") {
-    const widest = Math.max(
-      ...lines.map((line) =>
-        pick(fonts, style.font, line).widthOfTextAtSize(line, style.size),
-      ),
-    );
+    const measure = (fontSize: number) =>
+      Math.max(
+        ...lines.map((line, index) =>
+          pick(
+            fonts,
+            index === 0 && lines.length > 1 ? fonts.heavy : style.font,
+            line,
+          ).widthOfTextAtSize(line, fontSize),
+        ),
+      );
+    const maxTextWidth = BOX_MAX_WIDTH - 20;
+    const natural = measure(style.size);
+    if (natural > maxTextWidth) {
+      size = Math.max(6, (style.size * maxTextWidth) / natural);
+    }
+    const widest = measure(size);
     page.drawRectangle({
       x: element.x - 10,
       y: element.y - (lines.length - 1) * style.lineHeight - 10,
-      width: Math.min(widest + 20, 247),
+      width: Math.min(widest + 20, BOX_MAX_WIDTH),
       height: (lines.length - 1) * style.lineHeight + 24,
       color: element.role === "payment" ? colors.soft : colors.zebra,
       borderColor: element.role === "payment" ? undefined : colors.border,
@@ -378,13 +396,13 @@ function drawTextElement(
         DATE_ROLES.has(element.role));
     const base = isLabel ? fonts.heavy : style.font;
     const font = pick(fonts, base, line);
-    const width = font.widthOfTextAtSize(line, style.size);
+    const width = font.widthOfTextAtSize(line, size);
     const x = style.align === "right" ? element.x - width : element.x;
     page.drawText(line, {
       x,
       y: element.y - index * style.lineHeight,
       font,
-      size: style.size,
+      size,
       color: isLabel && DATE_ROLES.has(element.role) ? colors.ink : color,
     });
   });
