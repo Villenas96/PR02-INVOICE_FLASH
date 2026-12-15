@@ -19,9 +19,9 @@ export default async function AcceptAdvisorInvitationPage({
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-10">
-      <section className="w-full max-w-md space-y-4 rounded-xl border bg-card p-6 shadow-sm sm:p-8">
-        <p className="text-sm font-semibold tracking-tight">Invoice Flash</p>
-        <h1 className="text-2xl font-semibold tracking-tight">
+      <section className="w-full max-w-md space-y-4 rounded-2xl border bg-card p-6 sm:p-8">
+        <p className="text-sm font-extrabold tracking-tight">Invoice Flash</p>
+        <h1 className="text-2xl font-extrabold tracking-tight">
           Invitación para tu gestoría
         </h1>
         {!validToken ? (

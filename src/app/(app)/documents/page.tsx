@@ -32,7 +32,7 @@ export default async function DocumentsPage({
           <p className="text-sm font-medium text-muted-foreground">
             Documentos
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
             {plural
               ? plural.charAt(0).toUpperCase() + plural.slice(1)
               : "Facturas y borradores"}

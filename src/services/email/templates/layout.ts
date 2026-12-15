@@ -1,9 +1,10 @@
+import { BRAND_NAME } from "@/lib/brand";
 /**
- * Shared Factum layout for every email the platform sends (FR-001, research
+ * Shared FACTUM layout for every email the platform sends (FR-001, research
  * R16): documents, account emails, reminders, advisor deliveries and billing
  * or user notices all render through here so the brand is defined once.
  */
-export const EMAIL_BRAND = "Factum";
+export const EMAIL_BRAND = BRAND_NAME;
 
 export interface RenderedEmail {
   subject: string;

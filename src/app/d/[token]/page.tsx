@@ -38,7 +38,7 @@ export default async function SharedDocumentPage({
     <div className="min-h-screen bg-muted/30">
       <main className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8 sm:px-6">
         <header className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-semibold tracking-tight">Invoice Flash</p>
+          <p className="text-sm font-extrabold tracking-tight">Invoice Flash</p>
           <a
             className="inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"
             href={`${base}/pdf`}
@@ -48,12 +48,12 @@ export default async function SharedDocumentPage({
         </header>
 
         {document.status === "voided" ? (
-          <output className="block rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-center text-sm font-medium text-[color-mix(in_oklch,var(--destructive),var(--foreground)_35%)]">
+          <output className="block rounded-xl border border-[#F3C4BD] bg-[#FBE3E0] p-4 text-center text-sm font-medium text-destructive">
             Este documento ha sido anulado.
           </output>
         ) : null}
 
-        <div className="rounded-xl border bg-card shadow-sm">
+        <div className="rounded-2xl border bg-card">
           <PrintableDocument data={data} />
         </div>
       </main>

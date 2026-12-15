@@ -10,11 +10,11 @@ interface LogoSettingsProps {
 export function LogoSettings({ logoKey, onChange }: LogoSettingsProps) {
   return (
     <section
-      className="rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="rounded-2xl border bg-card p-5 sm:p-6"
       aria-labelledby="logo-title"
     >
       <div className="mb-6 space-y-1">
-        <h2 id="logo-title" className="text-lg font-semibold">
+        <h2 id="logo-title" className="text-lg font-extrabold">
           Logotipo
         </h2>
         <p className="text-sm text-muted-foreground">

@@ -21,7 +21,7 @@ export function Mascot({ size = "md", speech, className }: MascotProps) {
   return (
     <div className={cn("flex flex-col items-center gap-3", className)}>
       {speech ? (
-        <p className="relative max-w-60 rounded-2xl border border-border bg-card px-4 py-3 text-center text-sm font-bold text-foreground shadow-sm after:absolute after:-bottom-2 after:left-1/2 after:size-4 after:-translate-x-1/2 after:rotate-45 after:border-r after:border-b after:border-border after:bg-card">
+        <p className="relative max-w-60 rounded-2xl border border-border bg-card px-4 py-3 text-center text-sm font-bold text-foreground after:absolute after:-bottom-2 after:left-1/2 after:size-4 after:-translate-x-1/2 after:rotate-45 after:border-r after:border-b after:border-border after:bg-card">
           {speech}
         </p>
       ) : null}

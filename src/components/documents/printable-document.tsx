@@ -90,7 +90,7 @@ function PartyBlock({
           className="max-h-16 max-w-40 object-contain"
         />
       ) : null}
-      <h2 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+      <h2 className="text-xs font-extrabold uppercase tracking-wide text-muted-foreground">
         {heading}
       </h2>
       <address className="space-y-0.5 text-sm not-italic">
@@ -118,7 +118,7 @@ export function PrintableDocument({ data }: { data: PrintableDocumentData }) {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-sm text-muted-foreground">{title}</p>
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
             {data.fullNumber ?? "Borrador"}
           </h1>
           {data.status === "voided" ? (
@@ -177,7 +177,7 @@ export function PrintableDocument({ data }: { data: PrintableDocumentData }) {
                   <th
                     scope="rowgroup"
                     colSpan={5}
-                    className="py-2 pl-1 text-left font-semibold"
+                    className="py-2 pl-1 text-left font-extrabold"
                   >
                     {line.sectionLabel}
                   </th>
@@ -230,7 +230,7 @@ export function PrintableDocument({ data }: { data: PrintableDocumentData }) {
             <span>-{formatEur(createCents(data.retentionCents))}</span>
           </div>
         ) : null}
-        <div className="flex justify-between gap-4 border-t pt-2 text-base font-semibold">
+        <div className="flex justify-between gap-4 border-t pt-2 text-base font-extrabold">
           <span>Total</span>
           <span>{formatEur(createCents(data.totalCents))}</span>
         </div>
@@ -241,7 +241,7 @@ export function PrintableDocument({ data }: { data: PrintableDocumentData }) {
           aria-labelledby="payment-title"
           className="space-y-1 rounded-lg border p-4 text-sm"
         >
-          <h2 id="payment-title" className="font-semibold">
+          <h2 id="payment-title" className="font-extrabold">
             Pago
           </h2>
           <p>
@@ -277,7 +277,7 @@ export function PrintableDocument({ data }: { data: PrintableDocumentData }) {
           aria-labelledby="observations-title"
           className="rounded-lg border p-4 text-sm"
         >
-          <h2 id="observations-title" className="font-semibold">
+          <h2 id="observations-title" className="font-extrabold">
             Observaciones
           </h2>
           <p className="mt-1 whitespace-pre-line">{notes}</p>

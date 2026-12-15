@@ -77,7 +77,7 @@ export function renderBillingNotice(
       };
     }
     case "billing_plan_activated": {
-      const text = `Tu plan ${input.planLabel} ya está activo. Gracias por confiar en Factum.`;
+      const text = `Tu plan ${input.planLabel} ya está activo. Gracias por confiar en FACTUM.`;
       return {
         subject: `Plan ${input.planLabel} activado`,
         text: `${text}\n\n${action.label}: ${action.url}`,

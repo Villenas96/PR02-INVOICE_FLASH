@@ -19,19 +19,19 @@ function UsageBar({ usage }: { usage: TypeUsageData }) {
   const barColor = usage.reached
     ? "bg-destructive"
     : usage.warning
-      ? "bg-amber-500"
+      ? "bg-[#B97A00]"
       : "bg-primary";
 
   return (
     <div className="space-y-1">
-      <div className="flex items-center justify-between gap-3 text-xs">
-        <span className="capitalize text-muted-foreground">{label}</span>
-        <span className="tabular-nums text-muted-foreground">
+      <p className="text-sm font-bold">
+        <span className="tabular-nums">
           {usage.used} de {usage.limit}
-        </span>
-      </div>
+        </span>{" "}
+        <span className="text-muted-foreground">{label} este mes</span>
+      </p>
       <div
-        className="h-1.5 overflow-hidden rounded-full bg-muted"
+        className="h-2 overflow-hidden rounded-full bg-muted"
         role="progressbar"
         aria-label={`${label} emitidas este mes`}
         aria-valuemin={0}
@@ -65,13 +65,20 @@ export function PlanIndicator({
   const othersNeedAttention = others.some((entry) => entry.warning);
 
   return (
-    <div className={cn("min-w-44 space-y-1.5", className)}>
-      <div className="flex items-center justify-between gap-3 text-xs">
-        <span className="font-medium">Plan {planLabel}</span>
+    <div
+      className={cn(
+        "space-y-2.5 rounded-2xl border border-border bg-background p-4",
+        className,
+      )}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-xs font-extrabold tracking-[0.12em] text-brand-ink uppercase">
+          Plan {planLabel}
+        </span>
         {canUpgrade && attention.length > 0 ? (
           <Link
             href="/billing"
-            className="font-medium text-primary underline-offset-4 hover:underline"
+            className="text-sm font-extrabold text-brand-ink underline underline-offset-4 hover:no-underline"
           >
             Mejorar
           </Link>
@@ -80,7 +87,7 @@ export function PlanIndicator({
       {invoices ? <UsageBar usage={invoices} /> : null}
       {others.length > 0 ? (
         <details className="group text-xs" open={othersNeedAttention}>
-          <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
+          <summary className="cursor-pointer font-bold text-muted-foreground hover:text-foreground">
             Otros documentos
           </summary>
           <div className="mt-1.5 space-y-1.5">
@@ -94,8 +101,8 @@ export function PlanIndicator({
         <p
           aria-live="polite"
           className={cn(
-            "text-xs",
-            reached.length > 0 ? "text-destructive" : "text-amber-700",
+            "text-xs font-bold",
+            reached.length > 0 ? "text-destructive" : "text-[#7A4F00]",
           )}
         >
           {reached.length > 0

@@ -94,9 +94,9 @@ export function IntegrationsSettings({ enabled }: { enabled: boolean }) {
     <div className="space-y-6">
       <section
         aria-labelledby="ai-connect-title"
-        className="space-y-3 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+        className="space-y-3 rounded-2xl border bg-card p-5 sm:p-6"
       >
-        <h2 id="ai-connect-title" className="text-lg font-semibold">
+        <h2 id="ai-connect-title" className="text-lg font-extrabold">
           Conectar un asistente de IA
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -114,9 +114,9 @@ export function IntegrationsSettings({ enabled }: { enabled: boolean }) {
 
       <section
         aria-labelledby="ai-list-title"
-        className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+        className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
       >
-        <h2 id="ai-list-title" className="text-lg font-semibold">
+        <h2 id="ai-list-title" className="text-lg font-extrabold">
           Asistentes conectados
         </h2>
         {active.length === 0 ? (

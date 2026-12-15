@@ -28,7 +28,7 @@ export default async function DocumentDetailPage({
       {warnings.length > 0 ? (
         <aside
           aria-label="Avisos del duplicado"
-          className="space-y-1 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100"
+          className="space-y-1 rounded-xl border border-[#F1D9A6] bg-[#FCEFD6] p-4 text-sm text-[#5C3B00]"
         >
           {warnings.map((warning) => (
             <p key={warning}>{warning}</p>
@@ -36,7 +36,7 @@ export default async function DocumentDetailPage({
         </aside>
       ) : null}
       {notice ? (
-        <output className="block rounded-lg border bg-card p-4 text-sm shadow-sm">
+        <output className="block rounded-lg border bg-card p-4 text-sm">
           {notice}
         </output>
       ) : null}

@@ -42,9 +42,9 @@ export function InterfaceSettings({
   return (
     <section
       aria-labelledby="interface-title"
-      className="space-y-3 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-3 rounded-2xl border bg-card p-5 sm:p-6"
     >
-      <h2 id="interface-title" className="font-semibold">
+      <h2 id="interface-title" className="font-extrabold">
         Interfaz
       </h2>
       <div className="flex items-start gap-3">

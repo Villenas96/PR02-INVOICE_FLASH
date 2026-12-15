@@ -1,16 +1,14 @@
 import { headers } from "next/headers";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { Suspense } from "react";
 
 import { ReadOnlyProvider } from "@/components/access/read-only";
-import { AppNav } from "@/components/navigation/app-nav";
-import { CompanySwitcher } from "@/components/navigation/company-switcher";
-import { NotificationBell } from "@/components/notifications/notification-bell";
+import { AppSidebar } from "@/components/navigation/app-sidebar";
+import { AppTopbar } from "@/components/navigation/app-topbar";
 import { OnboardingGuard } from "@/components/onboarding-guard";
 import { PlanIndicator } from "@/components/plan/plan-indicator";
-import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { auth } from "@/lib/auth";
 import { CREATABLE_DOCUMENT_TYPES } from "@/lib/documents/creatable";
 import { buildNavigation } from "@/lib/navigation";
@@ -44,49 +42,45 @@ export default async function AppLayout({
     usedDocumentTypes: summary?.usedDocumentTypes ?? [],
     creatableTypes: CREATABLE_DOCUMENT_TYPES,
   });
+  const planCard = readOnly ? null : (
+    <PlanIndicator planLabel={planLabel(plan)} usage={usage} />
+  );
+  const sidebarProps = { navigation, readOnly, planCard };
 
   return (
-    <div className="min-h-screen bg-muted/30">
-      <header className="border-b bg-background print:hidden">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link href="/dashboard" className="font-semibold tracking-tight">
-            Invoice Flash
-          </Link>
-          <div className="flex flex-wrap items-center gap-2">
-            <CompanySwitcher activeCompanyId={summary?.company.id ?? null} />
-            {readOnly ? (
-              <Badge variant="secondary">Gestoría · solo lectura</Badge>
+    <div className="flex min-h-screen bg-background">
+      <Suspense>
+        <AppSidebar {...sidebarProps} />
+      </Suspense>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <AppTopbar
+          companyName={summary?.company.legalName ?? null}
+          activeCompanyId={summary?.company.id ?? null}
+          readOnly={readOnly}
+          mobileNav={sidebarProps}
+        />
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <ReadOnlyProvider readOnly={readOnly}>
+            {summary?.suspended ? (
+              <Card padding="lg" className="mx-auto max-w-xl text-center">
+                <h1 className="text-2xl font-black">Acceso en pausa</h1>
+                <p className="mt-2 text-muted-foreground">
+                  Esta empresa ya no tiene el plan Pro, así que el acceso de la
+                  gestoría está en pausa. Se reactivará solo cuando vuelva a
+                  Pro. Puedes cambiar a otra empresa desde el selector.
+                </p>
+              </Card>
             ) : (
-              <PlanIndicator planLabel={planLabel(plan)} usage={usage} />
+              <OnboardingGuard
+                missingFields={readOnly ? [] : missingFields}
+                onboarding={readOnly ? null : (summary?.onboarding ?? null)}
+              >
+                {children}
+              </OnboardingGuard>
             )}
-            <NotificationBell />
-          </div>
-        </div>
-        <Suspense>
-          <AppNav navigation={navigation} readOnly={readOnly} />
-        </Suspense>
-      </header>
-      <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6">
-        <ReadOnlyProvider readOnly={readOnly}>
-          {summary?.suspended ? (
-            <section className="mx-auto max-w-xl rounded-xl border bg-card p-6 text-center shadow-sm">
-              <h1 className="text-xl font-semibold">Acceso en pausa</h1>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Esta empresa ya no tiene el plan Pro, así que el acceso de la
-                gestoría está en pausa. Se reactivará solo cuando vuelva a Pro.
-                Puedes cambiar a otra empresa desde el selector.
-              </p>
-            </section>
-          ) : (
-            <OnboardingGuard
-              missingFields={readOnly ? [] : missingFields}
-              onboarding={readOnly ? null : (summary?.onboarding ?? null)}
-            >
-              {children}
-            </OnboardingGuard>
-          )}
-        </ReadOnlyProvider>
-      </main>
+          </ReadOnlyProvider>
+        </main>
+      </div>
     </div>
   );
 }

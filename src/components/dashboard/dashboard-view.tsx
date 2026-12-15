@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
-import { Badge } from "@/components/ui/badge";
+import { PaymentStatusBadge } from "@/components/documents/payment-status-badge";
 import { Button } from "@/components/ui/button";
+import { Card, CardEyebrow } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -47,20 +48,6 @@ interface InvoicePage {
 interface ClientOption {
   id: string;
   name: string;
-}
-
-const PAYMENT_LABELS: Record<PaymentStatus, string> = {
-  pending: "Pendiente",
-  partial: "Parcial",
-  paid: "Pagada",
-  overdue: "Vencida",
-};
-
-function paymentVariant(status: PaymentStatus) {
-  if (status === "overdue") {
-    return "destructive" as const;
-  }
-  return status === "paid" ? ("default" as const) : ("outline" as const);
 }
 
 function formattedDate(date: string): string {
@@ -184,7 +171,7 @@ export function DashboardView() {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 rounded-xl border bg-card p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 rounded-2xl border bg-card p-5 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-2">
           <Label htmlFor="dashboard-from">Desde</Label>
           <Input
@@ -207,7 +194,7 @@ export function DashboardView() {
           <Label htmlFor="dashboard-client">Cliente</Label>
           <select
             id="dashboard-client"
-            className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm"
+            className="h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold"
             value={clientId}
             onChange={(event) => setClientId(event.target.value)}
           >
@@ -223,7 +210,7 @@ export function DashboardView() {
           <Label htmlFor="dashboard-status">Estado de cobro</Label>
           <select
             id="dashboard-status"
-            className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm"
+            className="h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold"
             value={paymentStatus}
             onChange={(event) => setPaymentStatus(event.target.value)}
           >
@@ -237,11 +224,8 @@ export function DashboardView() {
       </div>
 
       {error ? (
-        <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4">
-          <p
-            role="alert"
-            className="text-sm text-[color-mix(in_oklch,var(--destructive),var(--foreground)_35%)]"
-          >
+        <div className="rounded-lg border border-[#F3C4BD] bg-[#FBE3E0] p-4">
+          <p role="alert" className="text-sm text-destructive">
             {error}
           </p>
           <Button
@@ -263,47 +247,76 @@ export function DashboardView() {
       ) : totals ? (
         <section
           aria-label="Resumen de cobros"
-          className="grid gap-3 sm:grid-cols-3"
+          className="grid gap-4 sm:grid-cols-3"
         >
-          <div className="rounded-xl border bg-card p-5 shadow-sm">
-            <p className="text-sm text-muted-foreground">Cobrado</p>
+          <Card padding="lg">
+            <CardEyebrow>Cobrado</CardEyebrow>
             <p
-              className="mt-1 text-2xl font-semibold"
+              className="mt-2 text-3xl font-black tabular-nums sm:text-[2.125rem]"
               data-testid="dashboard-paid-total"
             >
               {formatEur(createCents(totals.paid_cents))}
             </p>
-          </div>
-          <div className="rounded-xl border bg-card p-5 shadow-sm">
-            <p className="text-sm text-muted-foreground">Pendiente</p>
+            <p className="mt-1 text-sm font-semibold text-muted-foreground">
+              {totals.counts_by_status.paid} facturas pagadas
+            </p>
+          </Card>
+          <Card padding="lg">
+            <p className="text-xs font-extrabold tracking-[0.12em] text-[#7A4F00] uppercase">
+              Pendiente
+            </p>
             <p
-              className="mt-1 text-2xl font-semibold"
+              className="mt-2 text-3xl font-black tabular-nums sm:text-[2.125rem]"
               data-testid="dashboard-pending-total"
             >
               {formatEur(createCents(totals.pending_cents))}
             </p>
-          </div>
-          <div className="rounded-xl border bg-card p-5 shadow-sm">
-            <p className="text-sm text-destructive">Vencido</p>
+            <p className="mt-1 text-sm font-semibold text-muted-foreground">
+              {totals.counts_by_status.pending +
+                totals.counts_by_status.partial}{" "}
+              por cobrar
+            </p>
+          </Card>
+          <Card tone="graphite" padding="lg">
+            <p className="text-xs font-extrabold tracking-[0.12em] text-[#FFB4A8] uppercase">
+              Vencido
+            </p>
             <p
-              className="mt-1 text-2xl font-semibold text-destructive"
+              className="mt-2 text-3xl font-black tabular-nums sm:text-[2.125rem]"
               data-testid="dashboard-overdue-total"
             >
               {formatEur(createCents(totals.overdue_cents))}
             </p>
-          </div>
+            <p className="mt-1 text-sm font-semibold text-[#C9CCD3]">
+              {totals.counts_by_status.overdue} facturas vencidas
+              {totals.counts_by_status.overdue > 0 ? (
+                <>
+                  {" · "}
+                  <button
+                    type="button"
+                    className="font-extrabold text-brand-ink-on-dark underline underline-offset-4 hover:no-underline"
+                    onClick={() => setPaymentStatus("overdue")}
+                  >
+                    Ver vencidas
+                  </button>
+                </>
+              ) : null}
+            </p>
+          </Card>
         </section>
       ) : null}
 
       {!isLoading && items.length === 0 ? (
-        <div className="rounded-xl border border-dashed bg-card p-10 text-center">
-          <h2 className="font-semibold">No hay facturas con estos filtros</h2>
+        <div className="rounded-2xl border border-dashed border-input bg-card p-10 text-center">
+          <h2 className="text-lg font-black">
+            No hay facturas con estos filtros
+          </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Ajusta el periodo, el cliente o el estado de cobro.
           </p>
         </div>
       ) : !isLoading ? (
-        <div className="rounded-xl border bg-card">
+        <div className="overflow-hidden rounded-2xl border bg-card">
           <Table>
             <TableHeader>
               <TableRow>
@@ -318,17 +331,10 @@ export function DashboardView() {
             </TableHeader>
             <TableBody>
               {items.map((invoice) => (
-                <TableRow
-                  key={invoice.id}
-                  className={
-                    invoice.payment_status === "overdue"
-                      ? "border-l-2 border-l-destructive"
-                      : undefined
-                  }
-                >
+                <TableRow key={invoice.id}>
                   <TableCell>
                     <Link
-                      className="font-medium underline-offset-4 hover:underline"
+                      className="font-extrabold text-brand-ink underline-offset-4 hover:underline"
                       href={`/documents/${invoice.id}`}
                     >
                       {invoice.full_number ?? invoice.id}
@@ -340,20 +346,18 @@ export function DashboardView() {
                   </TableCell>
                   <TableCell>
                     {invoice.payment_status ? (
-                      <Badge variant={paymentVariant(invoice.payment_status)}>
-                        {PAYMENT_LABELS[invoice.payment_status]}
-                      </Badge>
+                      <PaymentStatusBadge status={invoice.payment_status} />
                     ) : (
                       "—"
                     )}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right tabular-nums">
                     {formatEur(createCents(invoice.paid_cents))}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right tabular-nums">
                     {formatEur(createCents(invoice.outstanding_cents))}
                   </TableCell>
-                  <TableCell className="text-right font-medium">
+                  <TableCell className="text-right font-extrabold tabular-nums">
                     {formatEur(createCents(invoice.total_cents))}
                   </TableCell>
                 </TableRow>

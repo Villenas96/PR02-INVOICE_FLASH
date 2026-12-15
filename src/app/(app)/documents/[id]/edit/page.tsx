@@ -16,7 +16,8 @@ export default async function EditDocumentPage({
       <div className="space-y-8">
         <div className="space-y-2">
           <p className="text-sm font-medium text-muted-foreground">Borrador</p>
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <p className="eyebrow">Borrador · el número se asigna al emitir</p>
+          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
             Editar borrador
           </h1>
           <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
@@ -27,7 +28,7 @@ export default async function EditDocumentPage({
         {warnings.length > 0 ? (
           <aside
             aria-label="Avisos del duplicado"
-            className="space-y-1 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100"
+            className="space-y-1 rounded-xl border border-[#F1D9A6] bg-[#FCEFD6] p-4 text-sm text-[#5C3B00]"
           >
             {warnings.map((warning) => (
               <p key={warning}>{warning}</p>

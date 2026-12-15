@@ -66,7 +66,7 @@ function PriceTag({
   interval: Interval;
 }) {
   if (option.plan === "basic") {
-    return <p className="text-3xl font-semibold">Gratis</p>;
+    return <p className="text-3xl font-extrabold">Gratis</p>;
   }
   const price = option.prices.find((entry) => entry.interval === interval);
   if (!price) {
@@ -76,7 +76,7 @@ function PriceTag({
   }
   return (
     <p>
-      <span className="text-3xl font-semibold">
+      <span className="text-3xl font-extrabold">
         {formatEur(createCents(price.unit_amount_cents))}
       </span>{" "}
       <span className="text-sm text-muted-foreground">
@@ -158,12 +158,12 @@ export function PlanComparison({
   return (
     <div className="space-y-6">
       {notice ? (
-        <output className="block rounded-lg border bg-card p-4 text-sm shadow-sm">
+        <output className="block rounded-lg border bg-card p-4 text-sm">
           {NOTICES[notice]}
         </output>
       ) : null}
       {resumeDocumentId ? (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
+        <p className="rounded-lg border border-[#F1D9A6] bg-[#FCEFD6] p-4 text-sm text-[#5C3B00]">
           Tu borrador se conserva sin número. Al completar el pago lo emitiremos
           automáticamente.
         </p>
@@ -216,14 +216,14 @@ export function PlanComparison({
               key={option.plan}
               aria-labelledby={`plan-${option.plan}`}
               className={cn(
-                "flex flex-col gap-4 rounded-xl border bg-card p-5 shadow-sm",
+                "flex flex-col gap-4 rounded-2xl border bg-card p-5",
                 option.current && "border-primary ring-1 ring-primary",
               )}
             >
               <div className="flex items-center justify-between gap-2">
                 <h2
                   id={`plan-${option.plan}`}
-                  className="text-lg font-semibold"
+                  className="text-lg font-extrabold"
                 >
                   {option.label}
                 </h2>

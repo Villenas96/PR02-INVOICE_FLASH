@@ -55,12 +55,15 @@ export function CompanySwitcher({
 
   return (
     <div className="flex items-center gap-2">
-      <label htmlFor={id} className="text-xs text-muted-foreground">
+      <label
+        htmlFor={id}
+        className="sr-only sm:not-sr-only sm:text-xs sm:font-bold sm:text-muted-foreground"
+      >
         Empresa
       </label>
       <select
         id={id}
-        className="h-8 max-w-48 rounded-lg border border-input bg-background px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="h-11 max-w-48 rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold"
         value={activeCompanyId ?? ""}
         onChange={(event) => void switchTo(event.target.value)}
       >

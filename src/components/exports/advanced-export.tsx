@@ -104,10 +104,10 @@ export function AdvancedExport() {
     <form
       onSubmit={handleSubmit}
       aria-labelledby="advanced-export-title"
-      className="space-y-5 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-5 rounded-2xl border bg-card p-5 sm:p-6"
     >
       <div className="space-y-1">
-        <h2 id="advanced-export-title" className="text-lg font-semibold">
+        <h2 id="advanced-export-title" className="text-lg font-extrabold">
           Exportación avanzada
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -161,7 +161,7 @@ export function AdvancedExport() {
           <Label htmlFor="export-status">Estado</Label>
           <select
             id="export-status"
-            className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold"
             value={status}
             onChange={(event) => setStatus(event.target.value)}
           >

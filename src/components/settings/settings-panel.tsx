@@ -142,11 +142,8 @@ export function SettingsPanel() {
 
   if (!company) {
     return (
-      <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-6">
-        <p
-          role="alert"
-          className="text-sm text-[color-mix(in_oklch,var(--destructive),var(--foreground)_35%)]"
-        >
+      <div className="rounded-xl border border-[#F3C4BD] bg-[#FBE3E0] p-6">
+        <p role="alert" className="text-sm text-destructive">
           {error ?? "No se ha podido cargar la configuración."}
         </p>
         <Button
@@ -254,7 +251,7 @@ export function SettingsPanel() {
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-col gap-4 rounded-xl border bg-card p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
+      <section className="flex flex-col gap-4 rounded-2xl border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
           <p className="font-medium">
             {company.is_ready_to_issue
@@ -284,7 +281,7 @@ export function SettingsPanel() {
       {error ? (
         <p
           role="alert"
-          className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-[color-mix(in_oklch,var(--destructive),var(--foreground)_35%)]"
+          className="rounded-lg border border-[#F3C4BD] bg-[#FBE3E0] p-3 text-sm text-destructive"
         >
           {error}
         </p>

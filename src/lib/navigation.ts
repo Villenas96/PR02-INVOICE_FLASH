@@ -157,3 +157,23 @@ export function buildNavigation(input: {
     upgrade,
   };
 }
+
+/**
+ * Whether a navigation entry matches the current location. Entries with a
+ * query (`/documents?type=quote`) only match that type; `/dashboard` matches
+ * itself alone (its `?view=full` variant lives under «Más»).
+ */
+export function isNavItemActive(
+  item: Pick<NavItem, "href">,
+  pathname: string,
+  type: string | null,
+): boolean {
+  const [path, query] = item.href.split("?");
+  if (query) {
+    return pathname === path && `type=${type}` === query;
+  }
+  if (path === "/dashboard") {
+    return pathname === "/dashboard";
+  }
+  return pathname === path || pathname.startsWith(`${path}/`);
+}

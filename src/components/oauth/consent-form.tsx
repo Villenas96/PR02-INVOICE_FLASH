@@ -101,9 +101,9 @@ export function ConsentForm() {
   return (
     <section
       aria-labelledby="consent-title"
-      className="max-w-xl space-y-5 rounded-xl border bg-card p-6 shadow-sm"
+      className="max-w-xl space-y-5 rounded-2xl border bg-card p-6"
     >
-      <h2 id="consent-title" className="text-xl font-semibold">
+      <h2 id="consent-title" className="text-xl font-extrabold">
         {name} quiere acceder a tu empresa
       </h2>
       <p className="text-sm text-muted-foreground">

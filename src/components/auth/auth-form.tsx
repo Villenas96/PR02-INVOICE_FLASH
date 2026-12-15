@@ -135,12 +135,12 @@ export function AuthForm({ mode }: { mode: AuthMode }) {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-10">
-      <section className="w-full max-w-md rounded-xl border bg-card p-6 shadow-sm sm:p-8">
+      <section className="w-full max-w-md rounded-2xl border bg-card p-6 sm:p-8">
         <div className="mb-8 space-y-2">
-          <Link href="/" className="text-sm font-semibold tracking-tight">
+          <Link href="/" className="text-sm font-extrabold tracking-tight">
             Invoice Flash
           </Link>
-          <h1 className="text-2xl font-semibold tracking-tight">
+          <h1 className="text-2xl font-extrabold tracking-tight">
             {copy.title}
           </h1>
           <p className="text-sm text-muted-foreground">{copy.description}</p>

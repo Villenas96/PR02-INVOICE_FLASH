@@ -62,10 +62,10 @@ export function ReminderSettings({
     <form
       onSubmit={handleSubmit}
       aria-labelledby="reminder-title"
-      className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
     >
       <div className="space-y-1">
-        <h2 id="reminder-title" className="text-lg font-semibold">
+        <h2 id="reminder-title" className="text-lg font-extrabold">
           Recordatorios de pago
         </h2>
         <p className="text-sm text-muted-foreground">

@@ -51,7 +51,7 @@ const FEATURE_COPY: Record<Feature, { title: string; description: string }> = {
   recurring: {
     title: "Facturas recurrentes",
     description:
-      "Programa cuotas mensuales o trimestrales y Factum genera, emite y envía cada factura a su fecha.",
+      "Programa cuotas mensuales o trimestrales y FACTUM genera, emite y envía cada factura a su fecha.",
   },
   reminders: {
     title: "Recordatorios de pago",
@@ -112,7 +112,7 @@ function UpsellCard({
     <section
       aria-labelledby={headingId}
       className={cn(
-        "rounded-xl border bg-card shadow-sm",
+        "rounded-2xl border bg-card",
         variant === "page"
           ? "mx-auto max-w-xl p-6 text-center sm:p-8"
           : "flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between",
@@ -129,7 +129,7 @@ function UpsellCard({
         <Heading
           id={headingId}
           className={cn(
-            "font-semibold",
+            "font-extrabold",
             variant === "page" ? "text-xl" : "text-sm",
           )}
         >

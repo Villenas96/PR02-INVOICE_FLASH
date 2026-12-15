@@ -159,10 +159,10 @@ export function AdvisorSettings({ enabled }: { enabled: boolean }) {
         <form
           onSubmit={handleInvite}
           aria-labelledby="advisor-invite-title"
-          className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+          className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
         >
           <div className="space-y-1">
-            <h2 id="advisor-invite-title" className="text-lg font-semibold">
+            <h2 id="advisor-invite-title" className="text-lg font-extrabold">
               Invitar a tu gestoría
             </h2>
             <p className="text-sm text-muted-foreground">
@@ -201,9 +201,9 @@ export function AdvisorSettings({ enabled }: { enabled: boolean }) {
 
       <section
         aria-labelledby="advisor-list-title"
-        className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+        className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
       >
-        <h2 id="advisor-list-title" className="text-lg font-semibold">
+        <h2 id="advisor-list-title" className="text-lg font-extrabold">
           Accesos
         </h2>
         {accesses.length === 0 ? (
@@ -245,9 +245,9 @@ export function AdvisorSettings({ enabled }: { enabled: boolean }) {
 
       <section
         aria-labelledby="advisor-log-title"
-        className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+        className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
       >
-        <h2 id="advisor-log-title" className="text-lg font-semibold">
+        <h2 id="advisor-log-title" className="text-lg font-extrabold">
           Registro de actividad
         </h2>
         {(page?.events.length ?? 0) === 0 ? (

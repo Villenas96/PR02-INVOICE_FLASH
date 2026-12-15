@@ -234,9 +234,9 @@ export function OnboardingWizard() {
     return (
       <section
         aria-labelledby="onboarding-done-title"
-        className="space-y-4 rounded-xl border bg-card p-6 shadow-sm"
+        className="space-y-4 rounded-2xl border bg-card p-6"
       >
-        <h2 id="onboarding-done-title" className="text-xl font-semibold">
+        <h2 id="onboarding-done-title" className="text-xl font-extrabold">
           ¡Todo listo!
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -271,9 +271,9 @@ export function OnboardingWizard() {
 
       <section
         aria-labelledby="wizard-step-title"
-        className="space-y-5 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+        className="space-y-5 rounded-2xl border bg-card p-5 sm:p-6"
       >
-        <h2 id="wizard-step-title" className="text-xl font-semibold">
+        <h2 id="wizard-step-title" className="text-xl font-extrabold">
           {STEP_TITLES[selected]}
         </h2>
 

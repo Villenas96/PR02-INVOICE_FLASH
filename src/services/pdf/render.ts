@@ -262,9 +262,9 @@ export async function renderDocumentPdf(
   };
 
   document.setTitle(`${documentTitle(input.documentType)} ${input.fullNumber}`);
-  document.setAuthor("Invoice Flash");
-  document.setCreator("Invoice Flash");
-  document.setProducer("Invoice Flash");
+  document.setAuthor("FACTUM");
+  document.setCreator("FACTUM");
+  document.setProducer("FACTUM");
   document.setSubject("Documento de facturación");
   // Derived from the document's own data (never the wall clock) so that
   // re-rendering the exact same input — e.g. from an immutable issued

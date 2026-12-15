@@ -146,11 +146,11 @@ function UploadStep({ onUploaded }: { onUploaded: (id: string) => void }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
       aria-labelledby="import-upload-title"
     >
       <div className="space-y-1">
-        <h2 id="import-upload-title" className="text-lg font-semibold">
+        <h2 id="import-upload-title" className="text-lg font-extrabold">
           1. Sube tu archivo
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -209,7 +209,7 @@ function ColumnSelect({
       </Label>
       <select
         id={id}
-        className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold"
         value={mapping[field] ?? ""}
         onChange={(event) =>
           onChange({
@@ -288,11 +288,11 @@ function PreviewStep({
 
   return (
     <section
-      className="space-y-6 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-6 rounded-2xl border bg-card p-5 sm:p-6"
       aria-labelledby="import-preview-title"
     >
       <div className="space-y-1">
-        <h2 id="import-preview-title" className="text-lg font-semibold">
+        <h2 id="import-preview-title" className="text-lg font-extrabold">
           2. Revisa las columnas y la vista previa
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -332,7 +332,7 @@ function PreviewStep({
           aria-label="Vista previa de las primeras filas"
           // biome-ignore lint/a11y/noNoninteractiveTabindex: a horizontally scrollable region must be reachable by keyboard (WCAG 2.1.1).
           tabIndex={0}
-          className="overflow-x-auto rounded-lg border focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="overflow-x-auto rounded-lg border "
         >
           <table className="w-full caption-bottom text-sm">
             <caption className="sr-only">
@@ -354,10 +354,10 @@ function PreviewStep({
                   <TableRow key={line}>
                     <TableCell>{line}</TableCell>
                     <TableCell>{result.value.description}</TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-right tabular-nums">
                       {formatEur(createCents(result.value.unitPriceCents))}
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-right tabular-nums">
                       {result.value.taxRate
                         ? `${Number(result.value.taxRate).toLocaleString("es-ES")} %`
                         : "Por defecto"}
@@ -446,10 +446,10 @@ function SummaryStep({ view }: { view: ImportView }) {
   }
   return (
     <section
-      className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
       aria-labelledby="import-summary-title"
     >
-      <h2 id="import-summary-title" className="text-lg font-semibold">
+      <h2 id="import-summary-title" className="text-lg font-extrabold">
         Importación completada
       </h2>
       <dl className="grid gap-3 sm:grid-cols-4">
@@ -461,7 +461,7 @@ function SummaryStep({ view }: { view: ImportView }) {
         ].map(([label, value]) => (
           <div key={label} className="rounded-lg border p-3">
             <dt className="text-sm text-muted-foreground">{label}</dt>
-            <dd className="text-2xl font-semibold">{value}</dd>
+            <dd className="text-2xl font-extrabold">{value}</dd>
           </div>
         ))}
       </dl>
@@ -510,7 +510,7 @@ export function ImportWizard() {
   if (!view || WAITING.includes(view.status)) {
     return (
       <output
-        className="block rounded-xl border bg-card p-6 text-sm"
+        className="block rounded-2xl border bg-card p-6 text-sm"
         aria-live="polite"
       >
         {view?.status === "applying"
@@ -521,7 +521,7 @@ export function ImportWizard() {
   }
   if (view.status === "rejected" || view.status === "failed") {
     return (
-      <div className="space-y-4 rounded-xl border bg-card p-5 shadow-sm">
+      <div className="space-y-4 rounded-2xl border bg-card p-5">
         <p role="alert" className="text-sm text-destructive">
           {rejectionMessage(view.error_code)}
         </p>

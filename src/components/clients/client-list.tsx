@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { WriteOnly } from "@/components/access/read-only";
+import { EmptyState } from "@/components/empty-state";
 import { useMutation } from "@/components/ui/async-action";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -350,7 +351,7 @@ export function ClientList() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 rounded-xl border bg-card p-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="space-y-2">
             <Label htmlFor="client-search">Buscar</Label>
@@ -381,11 +382,8 @@ export function ClientList() {
       </div>
 
       {error ? (
-        <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4">
-          <p
-            role="alert"
-            className="text-sm text-[color-mix(in_oklch,var(--destructive),var(--foreground)_35%)]"
-          >
+        <div className="rounded-lg border border-[#F3C4BD] bg-[#FBE3E0] p-4">
+          <p role="alert" className="text-sm text-destructive">
             {error}
           </p>
         </div>
@@ -396,14 +394,20 @@ export function ClientList() {
           <span className="sr-only">Cargando clientes…</span>
         </output>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-dashed bg-card p-10 text-center">
-          <h2 className="font-semibold">No hay clientes con estos filtros</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Crea tu primer cliente para empezar a facturar.
-          </p>
-        </div>
+        query || showArchived ? (
+          <EmptyState
+            title="No hay clientes con estos filtros"
+            description="Prueba con otra búsqueda o quita el filtro de archivados."
+          />
+        ) : (
+          <EmptyState
+            initial
+            title="Todavía no tienes clientes"
+            description="Crea tu primer cliente para empezar a facturar. Lo guardamos para la próxima vez."
+          />
+        )
       ) : (
-        <div className="rounded-xl border bg-card">
+        <div className="rounded-2xl border bg-card">
           <Table>
             <TableHeader>
               <TableRow>
@@ -420,7 +424,7 @@ export function ClientList() {
                 <TableRow key={client.id}>
                   <TableCell>
                     <Link
-                      className="font-medium underline-offset-4 hover:underline"
+                      className="font-extrabold text-brand-ink underline-offset-4 hover:underline"
                       href={`/clients/${client.id}`}
                     >
                       {client.name}
@@ -440,7 +444,7 @@ export function ClientList() {
                       <Badge variant="outline">Activo</Badge>
                     )}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right tabular-nums">
                     <WriteOnly>
                       <ArchiveToggle client={client} onChanged={replaceItem} />
                     </WriteOnly>

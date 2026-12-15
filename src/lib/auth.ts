@@ -3,9 +3,9 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { jwt } from "better-auth/plugins";
-
 import { createDatabase } from "@/db";
 import * as schema from "@/db/schema";
+import { BRAND_NAME } from "@/lib/brand";
 import { createUuidV7 } from "@/lib/ids";
 import { requestSafeSingleton } from "@/lib/request-safe-singleton";
 import {
@@ -87,7 +87,7 @@ function getAuthSecret() {
 
 function createAuth() {
   return betterAuth({
-    appName: "Factum",
+    appName: BRAND_NAME,
     baseURL: AUTH_BASE_URL,
     secret: getAuthSecret(),
     database: drizzleAdapter(createDatabase(), {

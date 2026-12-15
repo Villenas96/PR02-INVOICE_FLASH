@@ -292,11 +292,8 @@ export function InvoiceEditor({
 
   if (!company) {
     return (
-      <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-6">
-        <p
-          role="alert"
-          className="text-sm text-[color-mix(in_oklch,var(--destructive),var(--foreground)_35%)]"
-        >
+      <div className="rounded-xl border border-[#F3C4BD] bg-[#FBE3E0] p-6">
+        <p role="alert" className="text-sm text-destructive">
           {loadError ?? "No se ha podido preparar el editor."}
         </p>
       </div>
@@ -316,7 +313,7 @@ export function InvoiceEditor({
     <form className="space-y-6" onSubmit={handleSave}>
       {typeUsage.warning ? (
         <aside
-          className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100"
+          className="rounded-xl border border-[#F1D9A6] bg-[#FCEFD6] p-4 text-sm text-[#5C3B00]"
           aria-live="polite"
         >
           <p className="font-medium">
@@ -329,7 +326,7 @@ export function InvoiceEditor({
           </p>
         </aside>
       ) : null}
-      <section className="rounded-xl border bg-card p-5 shadow-sm sm:p-6">
+      <section className="rounded-2xl border bg-card p-5 sm:p-6">
         <div className="grid gap-5 lg:grid-cols-2">
           <DocumentTypeSelector
             value={documentType}
@@ -429,11 +426,11 @@ export function InvoiceEditor({
       />
 
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_22rem]">
-        <section className="rounded-xl border bg-card p-5 shadow-sm">
+        <section className="rounded-2xl border bg-card p-5">
           <Label htmlFor="invoice-notes">Observaciones (opcional)</Label>
           <textarea
             id="invoice-notes"
-            className="mt-2 min-h-32 w-full resize-y rounded-lg border border-input bg-transparent px-2.5 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="mt-2 min-h-32 w-full resize-y rounded-lg border border-input bg-surface-sunken px-3 py-2.5 text-sm focus-visible:border-ring focus-visible:bg-card"
             maxLength={5000}
             placeholder="Condiciones, referencia o mensaje para el cliente"
             value={notes}
@@ -441,50 +438,70 @@ export function InvoiceEditor({
           />
         </section>
 
-        <aside
-          className="rounded-xl border bg-card p-5 shadow-sm"
-          aria-labelledby="invoice-summary-title"
-        >
-          <h2 id="invoice-summary-title" className="font-semibold">
-            Resumen
-          </h2>
-          {calculation ? (
-            <dl className="mt-4 space-y-3 text-sm">
-              <div className="flex justify-between gap-4">
-                <dt className="text-muted-foreground">Base imponible</dt>
-                <dd>{formatEur(createCents(calculation.subtotalCents))}</dd>
-              </div>
-              {calculation.taxBreakdown.map((tax) => (
-                <div
-                  key={`${tax.name}-${tax.rate}`}
-                  className="flex justify-between gap-4"
-                >
-                  <dt className="text-muted-foreground">
-                    {tax.name} {Number(tax.rate).toLocaleString("es-ES")} %
-                  </dt>
-                  <dd>{formatEur(createCents(tax.taxCents))}</dd>
-                </div>
-              ))}
-              {calculation.retentionCents > 0 ? (
-                <div className="flex justify-between gap-4">
-                  <dt className="text-muted-foreground">
-                    Retención (
-                    {Number(company.retention_rate).toLocaleString("es-ES")} %)
-                  </dt>
-                  <dd>-{formatEur(createCents(calculation.retentionCents))}</dd>
-                </div>
-              ) : null}
-              <div className="flex justify-between gap-4 border-t pt-3 text-base font-semibold">
-                <dt>Total</dt>
-                <dd>{formatEur(createCents(calculation.totalCents))}</dd>
-              </div>
-            </dl>
-          ) : (
-            <p className="mt-3 text-sm text-muted-foreground">
-              Completa cantidad, precio e impuesto para ver los totales.
-            </p>
-          )}
-        </aside>
+        <div className="space-y-4 lg:sticky lg:top-20">
+          <aside
+            className="rounded-2xl bg-secondary p-6 text-secondary-foreground"
+            aria-labelledby="invoice-summary-title"
+          >
+            <h2
+              id="invoice-summary-title"
+              className="text-xs font-extrabold tracking-[0.12em] text-brand-ink-on-dark uppercase"
+            >
+              Total a cobrar
+            </h2>
+            {calculation ? (
+              <>
+                <p className="mt-2 text-4xl font-black tabular-nums">
+                  {formatEur(createCents(calculation.totalCents))}
+                </p>
+                <dl className="mt-5 space-y-2.5 border-t border-white/15 pt-4 text-sm">
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-[#C9CCD3]">Base imponible</dt>
+                    <dd className="font-bold tabular-nums">
+                      {formatEur(createCents(calculation.subtotalCents))}
+                    </dd>
+                  </div>
+                  {calculation.taxBreakdown.map((tax) => (
+                    <div
+                      key={`${tax.name}-${tax.rate}`}
+                      className="flex justify-between gap-4"
+                    >
+                      <dt className="text-[#C9CCD3]">
+                        {tax.name} {Number(tax.rate).toLocaleString("es-ES")} %
+                      </dt>
+                      <dd className="font-bold tabular-nums">
+                        {formatEur(createCents(tax.taxCents))}
+                      </dd>
+                    </div>
+                  ))}
+                  {calculation.retentionCents > 0 ? (
+                    <div className="flex justify-between gap-4">
+                      <dt className="text-[#C9CCD3]">
+                        Retención (
+                        {Number(company.retention_rate).toLocaleString("es-ES")}{" "}
+                        %)
+                      </dt>
+                      <dd className="font-bold tabular-nums">
+                        -{formatEur(createCents(calculation.retentionCents))}
+                      </dd>
+                    </div>
+                  ) : null}
+                </dl>
+              </>
+            ) : (
+              <p className="mt-3 text-sm text-[#C9CCD3]">
+                Completa cantidad, precio e impuesto para ver los totales.
+              </p>
+            )}
+          </aside>
+          <p className="rounded-2xl border border-border bg-card p-4 text-sm text-muted-foreground">
+            <span className="font-extrabold text-foreground">
+              Al emitir, el documento no se puede modificar.
+            </span>{" "}
+            Recibe su número correlativo y, si hay que corregirlo, se anula o se
+            rectifica.
+          </p>
+        </div>
       </div>
 
       {loadError ? (
@@ -498,7 +515,10 @@ export function InvoiceEditor({
         </p>
       ) : null}
 
-      <div className="sticky bottom-4 flex flex-col-reverse gap-2 rounded-xl border bg-background/95 p-3 shadow-lg backdrop-blur sm:flex-row sm:justify-end">
+      <div className="sticky bottom-4 z-10 flex flex-col-reverse gap-2 rounded-2xl border bg-card/95 p-3 shadow-[0_8px_24px_rgba(37,42,52,0.12)] backdrop-blur sm:flex-row sm:items-center sm:justify-end">
+        <p className="mr-auto hidden text-sm font-semibold text-muted-foreground sm:block">
+          Borrador · el número se asigna al emitir
+        </p>
         <Button type="button" variant="ghost" asChild>
           <Link href={documentId ? `/documents/${documentId}` : "/documents"}>
             Cancelar

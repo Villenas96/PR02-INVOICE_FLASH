@@ -109,7 +109,7 @@ export function NotificationBell() {
           {unread > 0 ? (
             <span
               aria-hidden="true"
-              className="absolute -top-0.5 -right-0.5 min-w-4 rounded-full bg-destructive px-1 text-center text-[10px] leading-4 font-semibold text-white"
+              className="absolute -top-0.5 -right-0.5 min-w-4 rounded-full bg-destructive px-1 text-center text-[10px] leading-4 font-extrabold text-white"
             >
               {unread > 9 ? "9+" : unread}
             </span>
@@ -117,7 +117,7 @@ export function NotificationBell() {
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-80 p-0">
-        <h2 className="border-b px-4 py-3 text-sm font-semibold">Avisos</h2>
+        <h2 className="border-b px-4 py-3 text-sm font-extrabold">Avisos</h2>
         {error ? (
           <p role="alert" className="px-4 py-6 text-sm text-destructive">
             No se han podido cargar los avisos.
@@ -135,7 +135,7 @@ export function NotificationBell() {
                     <span
                       className={cn(
                         "text-sm",
-                        item.read_at ? "font-normal" : "font-semibold",
+                        item.read_at ? "font-normal" : "font-extrabold",
                       )}
                     >
                       {item.title}

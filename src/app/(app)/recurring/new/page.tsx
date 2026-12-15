@@ -7,7 +7,7 @@ export default function NewRecurringPage() {
     <ProRoute feature="recurring">
       <OwnerOnly>
         <div className="space-y-6">
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
             Nueva recurrencia
           </h1>
           <RecurringForm />

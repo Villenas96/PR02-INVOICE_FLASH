@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { WriteOnly } from "@/components/access/read-only";
+import { EmptyState } from "@/components/empty-state";
 import { useMutation } from "@/components/ui/async-action";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -110,7 +111,7 @@ function TaxTypeSelect({
   return (
     <select
       id={id}
-      className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold"
       value={value}
       onChange={(event) => onChange(event.target.value)}
     >
@@ -582,7 +583,7 @@ export function CatalogList() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 rounded-xl border bg-card p-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="space-y-2">
             <Label htmlFor="catalog-search">Buscar</Label>
@@ -614,11 +615,8 @@ export function CatalogList() {
       </div>
 
       {error ? (
-        <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4">
-          <p
-            role="alert"
-            className="text-sm text-[color-mix(in_oklch,var(--destructive),var(--foreground)_35%)]"
-          >
+        <div className="rounded-lg border border-[#F3C4BD] bg-[#FBE3E0] p-4">
+          <p role="alert" className="text-sm text-destructive">
             {error}
           </p>
         </div>
@@ -629,14 +627,20 @@ export function CatalogList() {
           <span className="sr-only">Cargando conceptos…</span>
         </output>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-dashed bg-card p-10 text-center">
-          <h2 className="font-semibold">No hay conceptos con estos filtros</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Crea tu primer concepto para reutilizarlo en tus facturas.
-          </p>
-        </div>
+        query || showArchived ? (
+          <EmptyState
+            title="No hay conceptos con estos filtros"
+            description="Prueba con otra búsqueda o quita el filtro de archivados."
+          />
+        ) : (
+          <EmptyState
+            initial
+            title="Todavía no tienes productos"
+            description="Guarda los servicios y productos que vendes para añadirlos a tus facturas en un clic."
+          />
+        )
       ) : (
-        <div className="rounded-xl border bg-card">
+        <div className="rounded-2xl border bg-card">
           <Table>
             <TableHeader>
               <TableRow>
@@ -654,11 +658,11 @@ export function CatalogList() {
                   <TableCell className="max-w-sm whitespace-normal font-medium">
                     {item.description}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right tabular-nums">
                     {formatEur(createCents(item.unit_price_cents))}
                   </TableCell>
                   <TableCell>{item.unit ?? "—"}</TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right tabular-nums">
                     {options.taxRates.find((tax) => tax.id === item.tax_rate_id)
                       ?.name ?? "IVA"}{" "}
                     {Number(item.tax_rate).toLocaleString("es-ES")} %
@@ -670,7 +674,7 @@ export function CatalogList() {
                       <Badge variant="outline">Activo</Badge>
                     )}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right tabular-nums">
                     <WriteOnly>
                       <div className="flex justify-end gap-1">
                         <EditCatalogItemDialog

@@ -61,11 +61,11 @@ export function CompanyProfileForm({
 
   return (
     <section
-      className="rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="rounded-2xl border bg-card p-5 sm:p-6"
       aria-labelledby="company-profile-title"
     >
       <div className="mb-6 space-y-1">
-        <h2 id="company-profile-title" className="text-lg font-semibold">
+        <h2 id="company-profile-title" className="text-lg font-extrabold">
           Datos fiscales
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -114,7 +114,7 @@ export function CompanyProfileForm({
             <textarea
               id="company-address"
               autoComplete="street-address"
-              className="min-h-24 w-full resize-y rounded-lg border border-input bg-transparent px-2.5 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="min-h-24 w-full resize-y rounded-lg border border-input bg-surface-sunken px-3 py-2.5 text-sm placeholder:text-muted-foreground focus-visible:border-ring focus-visible:bg-card"
               maxLength={500}
               required
               value={address}
@@ -175,11 +175,11 @@ export function InvoicingPreferencesForm({
 
   return (
     <section
-      className="rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="rounded-2xl border bg-card p-5 sm:p-6"
       aria-labelledby="preferences-title"
     >
       <div className="mb-6 space-y-1">
-        <h2 id="preferences-title" className="text-lg font-semibold">
+        <h2 id="preferences-title" className="text-lg font-extrabold">
           Preferencias de facturación
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -210,7 +210,7 @@ export function InvoicingPreferencesForm({
             <Label htmlFor="default-tax-rate">IVA predeterminado</Label>
             <select
               id="default-tax-rate"
-              className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold"
               value={taxRate}
               onChange={(event) => setTaxRate(event.target.value)}
             >

@@ -286,7 +286,7 @@ describe("professional invoice PDF template", () => {
 
     expect(pdf.getPageCount()).toBe(layout.pages.length);
     expect(pdf.getTitle()).toBe(`Factura ${invoiceFixture.fullNumber}`);
-    expect(pdf.getProducer()).toBe("Invoice Flash");
+    expect(pdf.getProducer()).toBe("FACTUM");
 
     for (const page of pdf.getPages()) {
       expect(page.getWidth()).toBeCloseTo(approvedLayout.pageSize.width, 1);

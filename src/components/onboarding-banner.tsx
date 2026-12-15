@@ -36,11 +36,11 @@ export function OnboardingBanner({
 
   return (
     <aside
-      className="mb-6 flex flex-col gap-4 rounded-xl border bg-card p-4 shadow-sm print:hidden sm:flex-row sm:items-center sm:justify-between"
+      className="mb-6 flex flex-col gap-4 rounded-2xl border bg-card p-4 print:hidden sm:flex-row sm:items-center sm:justify-between"
       aria-labelledby="onboarding-progress-title"
     >
       <div className="space-y-1">
-        <h2 id="onboarding-progress-title" className="font-semibold">
+        <h2 id="onboarding-progress-title" className="font-extrabold">
           {untouched
             ? "Configura tu negocio en un minuto"
             : "Termina de configurar tu negocio"}

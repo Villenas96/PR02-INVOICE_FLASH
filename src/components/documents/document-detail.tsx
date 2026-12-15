@@ -177,12 +177,12 @@ function formattedDateTime(date: string): string {
 
 function statusBadge(status: DocumentStatus) {
   if (status === "voided") {
-    return <Badge variant="destructive">Anulada</Badge>;
+    return <Badge variant="danger">Anulada</Badge>;
   }
   return status === "issued" ? (
-    <Badge>Emitida</Badge>
+    <Badge variant="outline">Emitida</Badge>
   ) : (
-    <Badge variant="secondary">Borrador</Badge>
+    <Badge variant="neutral">Borrador</Badge>
   );
 }
 
@@ -292,11 +292,8 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
   }
   if (!document) {
     return (
-      <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-6">
-        <p
-          role="alert"
-          className="text-sm text-[color-mix(in_oklch,var(--destructive),var(--foreground)_35%)]"
-        >
+      <div className="rounded-xl border border-[#F3C4BD] bg-[#FBE3E0] p-6">
+        <p role="alert" className="text-sm text-destructive">
           {error ?? "No se ha podido cargar el documento."}
         </p>
         <Button
@@ -313,11 +310,11 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-col gap-5 rounded-xl border bg-card p-5 shadow-sm sm:flex-row sm:items-start sm:justify-between sm:p-6">
+      <section className="flex flex-col gap-5 rounded-2xl border bg-card p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             {statusBadge(document.status)}
-            <span className="text-sm text-muted-foreground">
+            <span className="text-xs font-extrabold tracking-[0.12em] text-brand-ink uppercase">
               {documentTypeLabel(document.doc_type)}
             </span>
             {document.derived_state ? (
@@ -327,7 +324,7 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
               </Badge>
             ) : null}
           </div>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight">
+          <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
             {document.full_number ?? "Borrador sin número"}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -398,11 +395,11 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
       ) : null}
 
       {document.issuer_snapshot && document.client_snapshot ? (
-        <section className="grid gap-6 rounded-xl border bg-card p-5 shadow-sm sm:grid-cols-2 sm:p-6">
+        <section className="grid gap-6 rounded-2xl border bg-card p-5 sm:grid-cols-2 sm:p-6">
           <div>
-            <h2 className="font-semibold">Emisor al emitir</h2>
+            <h2 className="text-lg font-black">Emisor al emitir</h2>
             <address className="mt-3 space-y-1 text-sm not-italic text-muted-foreground">
-              <p className="font-medium text-foreground">
+              <p className="font-extrabold text-foreground">
                 {document.issuer_snapshot.legalName}
               </p>
               <p>{document.issuer_snapshot.taxId}</p>
@@ -411,12 +408,12 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
             </address>
           </div>
           <div>
-            <h2 className="font-semibold">Cliente al emitir</h2>
+            <h2 className="text-lg font-black">Cliente al emitir</h2>
             <address className="mt-3 space-y-1 text-sm not-italic text-muted-foreground">
-              <p className="font-medium text-foreground">
+              <p className="font-extrabold text-foreground">
                 {document.client_id ? (
                   <Link
-                    className="underline-offset-4 hover:underline"
+                    className="font-bold text-brand-ink underline-offset-4 hover:underline"
                     href={`/clients/${document.client_id}`}
                   >
                     {document.client_snapshot.name}
@@ -436,11 +433,11 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
           </p>
         </section>
       ) : document.client_id && document.client_display ? (
-        <section className="rounded-xl border bg-card p-5 text-sm shadow-sm">
-          <h2 className="font-semibold">Cliente</h2>
+        <section className="rounded-2xl border bg-card p-5 text-sm">
+          <h2 className="text-lg font-black">Cliente</h2>
           <p className="mt-2">
             <Link
-              className="font-medium underline-offset-4 hover:underline"
+              className="font-extrabold text-brand-ink underline-offset-4 hover:underline"
               href={`/clients/${document.client_id}`}
             >
               {document.client_display.name}
@@ -455,11 +452,11 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
       ) : null}
 
       {document.doc_type === "receipt" ? (
-        <section className="rounded-xl border bg-card p-5 shadow-sm">
-          <h2 className="font-semibold">Recibo</h2>
+        <section className="rounded-2xl border bg-card p-5">
+          <h2 className="text-lg font-black">Recibo</h2>
           <p className="mt-3 text-sm">
             Importe cobrado{" "}
-            <span className="font-semibold">
+            <span className="font-extrabold">
               {formatEur(createCents(document.total_cents))}
             </span>
           </p>
@@ -467,7 +464,7 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
             <p className="mt-1 text-sm text-muted-foreground">
               Factura relacionada:{" "}
               <Link
-                className="underline-offset-4 hover:underline"
+                className="font-bold text-brand-ink underline-offset-4 hover:underline"
                 href={`/documents/${document.invoice_id}`}
               >
                 Ver factura
@@ -476,9 +473,9 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
           ) : null}
         </section>
       ) : (
-        <section className="rounded-xl border bg-card shadow-sm">
+        <section className="rounded-2xl border bg-card">
           <div className="p-5 pb-2">
-            <h2 className="font-semibold">Conceptos</h2>
+            <h2 className="text-lg font-black">Conceptos</h2>
           </div>
           <Table>
             <TableHeader>
@@ -499,13 +496,13 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
                   <TableCell>
                     {Number(line.quantity).toLocaleString("es-ES")}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right tabular-nums">
                     {formatEur(createCents(line.unit_price_cents))}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right tabular-nums">
                     {Number(line.tax_rate).toLocaleString("es-ES")} %
                   </TableCell>
-                  <TableCell className="text-right font-medium">
+                  <TableCell className="text-right font-extrabold tabular-nums">
                     {formatEur(createCents(line.line_total_cents))}
                   </TableCell>
                 </TableRow>
@@ -535,9 +532,13 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
                 <span>-{formatEur(createCents(document.retention_cents))}</span>
               </div>
             ) : null}
-            <div className="flex justify-between gap-4 border-t pt-3 text-base font-semibold">
-              <span>Total</span>
-              <span>{formatEur(createCents(document.total_cents))}</span>
+            <div className="-mx-1 mt-2 flex items-baseline justify-between gap-4 rounded-xl bg-secondary px-4 py-3 text-secondary-foreground">
+              <span className="text-xs font-extrabold tracking-[0.12em] text-brand-ink-on-dark uppercase">
+                Total
+              </span>
+              <span className="text-2xl font-black tabular-nums">
+                {formatEur(createCents(document.total_cents))}
+              </span>
             </div>
           </div>
         </section>
@@ -595,9 +596,9 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
       {(document.document_links?.from.length ?? 0) > 0 ? (
         <section
           aria-labelledby="document-origin-title"
-          className="rounded-xl border bg-card p-5 shadow-sm"
+          className="rounded-2xl border bg-card p-5"
         >
-          <h2 id="document-origin-title" className="font-semibold">
+          <h2 id="document-origin-title" className="text-lg font-black">
             Documentos de origen
           </h2>
           <ul className="mt-2 space-y-1 text-sm">
@@ -618,16 +619,16 @@ export function DocumentDetail({ documentId }: { documentId: string }) {
       ) : null}
 
       {document.notes ? (
-        <section className="rounded-xl border bg-card p-5 shadow-sm">
-          <h2 className="font-semibold">Notas</h2>
+        <section className="rounded-2xl border bg-card p-5">
+          <h2 className="text-lg font-black">Notas</h2>
           <p className="mt-2 whitespace-pre-wrap text-sm text-muted-foreground">
             {document.notes}
           </p>
         </section>
       ) : null}
 
-      <section className="rounded-xl border bg-card p-5 shadow-sm">
-        <h2 className="font-semibold">Historial</h2>
+      <section className="rounded-2xl border bg-card p-5">
+        <h2 className="text-lg font-black">Historial</h2>
         {document.events.length === 0 ? (
           <p className="mt-3 text-sm text-muted-foreground">
             Todavía no hay eventos.

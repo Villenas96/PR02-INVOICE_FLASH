@@ -41,7 +41,9 @@ export default async function RecurringDetailPage({
   return (
     <ProRoute feature="recurring">
       <div className="space-y-6">
-        <h1 className="text-3xl font-semibold tracking-tight">Recurrencia</h1>
+        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
+          Recurrencia
+        </h1>
         <RecurringDetail templateId={id} clientName={row.name} />
       </div>
     </ProRoute>

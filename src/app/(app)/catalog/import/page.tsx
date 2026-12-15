@@ -16,7 +16,7 @@ export default function CatalogImportPage() {
             >
               ← Catálogo
             </Link>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight">
+            <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
               Importar productos
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">

@@ -30,7 +30,7 @@ interface LineDraft {
 }
 
 const SELECT_CLASS =
-  "h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
+  "h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold";
 
 function todayInMadrid(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(
@@ -146,7 +146,7 @@ export function RecurringForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-6 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-6 rounded-2xl border bg-card p-5 sm:p-6"
       aria-label={template ? "Editar recurrencia" : "Nueva recurrencia"}
     >
       <div className="grid gap-5 lg:grid-cols-2">

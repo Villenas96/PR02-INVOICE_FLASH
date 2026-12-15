@@ -110,7 +110,7 @@ export function PdfDownload({
 
   if (state === "processing") {
     return (
-      <output className="inline-flex h-8 items-center rounded-lg bg-muted px-3 text-sm">
+      <output className="inline-flex h-11 items-center rounded-lg bg-muted px-4 text-sm font-bold">
         Generando PDF…
       </output>
     );
