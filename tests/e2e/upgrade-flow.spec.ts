@@ -93,7 +93,11 @@ test("al agotar las facturas, la invitación a mejorar conserva el borrador", as
   await expect(
     page.getByRole("button", { name: "Emitir factura" }),
   ).toBeDisabled();
-  await expect(page.getByRole("banner")).toContainText("5 de 5");
+  await expect(
+    page
+      .getByRole("progressbar", { name: "facturas emitidas este mes" })
+      .locator("xpath=.."),
+  ).toContainText("5 de 5");
   await page.getByRole("link", { name: "Mejorar plan" }).click();
   await expect(page).toHaveURL(new RegExp(`/billing\\?resume=${documentId}$`));
   await expect(
@@ -185,5 +189,9 @@ test("abandonar el pago en Stripe deja el borrador sin número", async ({
   await page.goto(`/documents/${documentId}`);
   await expect(page.getByText("Borrador", { exact: true })).toBeVisible();
   await expect(page.getByText("Borrador sin número")).toBeVisible();
-  await expect(page.getByRole("banner")).toContainText("5 de 5");
+  await expect(
+    page
+      .getByRole("progressbar", { name: "facturas emitidas este mes" })
+      .locator("xpath=.."),
+  ).toContainText("5 de 5");
 });

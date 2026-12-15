@@ -11,12 +11,32 @@ import {
 
 /** US3 (specs/002): simple interface by plan (FR-057–FR-060). */
 
+/** Below 1024 px the sidebar lives in the «Abrir menú» panel. */
+async function openNavigation(page: Page): Promise<void> {
+  const menu = page.getByRole("button", { name: "Abrir menú" });
+  if (
+    (await menu.isVisible()) &&
+    (await menu.getAttribute("aria-expanded")) !== "true"
+  ) {
+    await menu.click();
+  }
+}
+
+async function closeNavigation(page: Page): Promise<void> {
+  if (await page.getByRole("dialog", { name: "Menú" }).isVisible()) {
+    await page.keyboard.press("Escape");
+  }
+}
+
 function mainNavigation(page: Page) {
   return page.getByRole("navigation", { name: "Principal" });
 }
 
 async function navLabels(page: Page): Promise<string[]> {
-  return mainNavigation(page).getByRole("link").allInnerTexts();
+  await openNavigation(page);
+  const labels = await mainNavigation(page).getByRole("link").allInnerTexts();
+  await closeNavigation(page);
+  return labels;
 }
 
 test("Básico ve la interfaz sencilla y emite con cliente y producto nuevos sin salir del editor", async ({
@@ -32,8 +52,12 @@ test("Básico ve la interfaz sencilla y emite con cliente y producto nuevos sin 
     "Clientes",
     "Productos",
     "Ajustes",
-    "Mejorar a Pro",
   ]);
+  await openNavigation(page);
+  await expect(
+    page.getByRole("link", { name: "Mejorar a Pro" }).first(),
+  ).toBeVisible();
+  await closeNavigation(page);
   await expect(page.getByRole("heading", { name: "Facturas" })).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Nueva factura" }).first(),
@@ -45,10 +69,11 @@ test("Básico ve la interfaz sencilla y emite con cliente y producto nuevos sin 
   await expectAccessible(page);
   await expectResponsive(page);
 
-  await mainNavigation(page).getByRole("button", { name: /Nuevo/ }).click();
-  await expect(page.getByRole("menuitem", { name: "Factura" })).toBeVisible();
+  await openNavigation(page);
+  await page.getByRole("button", { name: "Otros documentos" }).click();
   await expect(page.getByRole("menuitem", { name: "Proforma" })).toBeVisible();
   await page.keyboard.press("Escape");
+  await closeNavigation(page);
 
   await page.getByRole("link", { name: "Nueva factura" }).first().click();
   await expect(page).toHaveURL(/\/documents\/new/);
@@ -134,20 +159,17 @@ test("Pro tiene interfaz completa, puede pasar a la sencilla con «Más» y al b
   await page.goto("/settings");
   await page.getByRole("tab", { name: "Interfaz" }).click();
   await page.getByLabel("Interfaz sencilla").check();
-  await expect(
-    mainNavigation(page).getByRole("button", { name: "Más" }),
-  ).toBeVisible();
+  await openNavigation(page);
+  const more = page.getByRole("navigation", { name: "Más opciones" });
+  await expect(more).toBeVisible();
+  await expect(more.getByRole("link", { name: "Recurrentes" })).toBeVisible();
+  await closeNavigation(page);
   expect((await navLabels(page)).map((label) => label.trim())).toEqual([
     "Facturas",
     "Clientes",
     "Productos",
     "Ajustes",
   ]);
-  await mainNavigation(page).getByRole("button", { name: "Más" }).click();
-  await expect(
-    page.getByRole("menuitem", { name: "Recurrentes" }),
-  ).toBeVisible();
-  await page.keyboard.press("Escape");
 
   // Back to full, then downgrade: the stored preference is ignored.
   await withDatabase(async (database) => {
@@ -165,9 +187,8 @@ test("Pro tiene interfaz completa, puede pasar a la sencilla con «Más» y al b
     "Productos",
     "Gestoría",
     "Ajustes",
-    "Mejorar a Pro",
   ]);
   await expect(
-    mainNavigation(page).getByRole("button", { name: "Más" }),
+    page.getByRole("navigation", { name: "Más opciones" }),
   ).toHaveCount(0);
 });

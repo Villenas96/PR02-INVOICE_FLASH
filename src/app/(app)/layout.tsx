@@ -58,6 +58,15 @@ export default async function AppLayout({
           activeCompanyId={summary?.company.id ?? null}
           readOnly={readOnly}
           mobileNav={sidebarProps}
+          planCounter={
+            readOnly ? null : (
+              <PlanIndicator
+                planLabel={planLabel(plan)}
+                usage={usage}
+                variant="compact"
+              />
+            )
+          }
         />
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           <ReadOnlyProvider readOnly={readOnly}>

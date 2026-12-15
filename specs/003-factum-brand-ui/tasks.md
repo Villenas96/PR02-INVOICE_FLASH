@@ -142,8 +142,8 @@ description: "Task list for 003-factum-brand-ui"
 ## Phase 9: Polish & cross-cutting
 
 - [x] T047 Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and fix findings
-- [ ] T048 [P] Adjust e2e selectors that depended on old text/roles in `tests/e2e/*.spec.ts` (keep existing `data-testid`)
-- [ ] T049 Walk through `specs/003-factum-brand-ui/quickstart.md` and record results
+- [x] T048 [P] Adjust e2e selectors that depended on old text/roles in `tests/e2e/*.spec.ts` (keep existing `data-testid`)
+- [x] T049 Walk through `specs/003-factum-brand-ui/quickstart.md` and record results
 
 ---
 

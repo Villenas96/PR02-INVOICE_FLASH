@@ -12,11 +12,14 @@ export function AppTopbar({
   activeCompanyId,
   readOnly,
   mobileNav,
+  planCounter,
 }: {
   companyName: string | null;
   activeCompanyId: string | null;
   readOnly: boolean;
   mobileNav: React.ComponentProps<typeof MobileNav>;
+  /** Compact plan usage shown below 1024 px (the sidebar card is hidden). */
+  planCounter?: React.ReactNode;
 }) {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur print:hidden">
@@ -41,6 +44,7 @@ export function AppTopbar({
           {readOnly ? (
             <Badge variant="neutral">Gestoría · solo lectura</Badge>
           ) : null}
+          {planCounter ? <div className="lg:hidden">{planCounter}</div> : null}
           <CompanySwitcher activeCompanyId={activeCompanyId} />
           <NotificationBell />
         </div>

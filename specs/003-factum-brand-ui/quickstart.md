@@ -71,3 +71,17 @@ pnpm dev
 
 - PDF de factura: mismo aspecto y metadatos (`pdf-template.test.ts` sin cambios).
 - API, base de datos y colas: `git diff` de la feature no toca `src/db/`, `src/app/api/` ni `src/workers/`.
+
+## 5. Resultado de la verificación (implementación)
+
+| Comprobación | Resultado |
+|---|---|
+| `pnpm lint` | OK (1 aviso previo en `src/worker-entry.ts`, ajeno a la feature) |
+| `pnpm typecheck` | OK, 0 errores |
+| `pnpm test` (unit + integración) | OK, 492 pruebas; incluye contraste AA de tokens, paridad CSS↔`brand.ts`, uso de mascota, paridad de contenido del PDF y plantilla de correo |
+| PDF y correos | Muestras renderizadas y revisadas: mismo texto e importes que la versión anterior (fixture `content-parity.approved.json`) |
+| `pnpm test:e2e` (axe, móvil, flujos) | **Pendiente**: requiere Postgres, proxy HTTP de Neon y build de vista previa de Workers; no disponible en el entorno de implementación. Debe pasar en CI antes de fusionar. Selectores adaptados a la barra lateral (T048) |
+| Alcance | El diff no toca `src/db/` ni `src/app/api/`; en `src/workers/` solo cambia el nombre visible «Invoice Flash» → «FACTUM» en el aviso por correo |
+| Revisión manual (§3) | Pendiente de hacer en `pnpm dev` con datos de semilla |
+
+Nota: el PDF sí cambia de aspecto por decisión del plan (US6); el contenido se mantiene, así que el punto «PDF … sin cambios» de §4 se refiere ahora solo al contenido.
