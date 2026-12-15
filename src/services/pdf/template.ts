@@ -14,11 +14,16 @@ export const PDF_MARGINS = {
   left: 48,
 } as const;
 
+/** FACTUM brand book: graphite text and rules, turquoise band, ivory fills. */
 export const PDF_THEME = {
-  accentHex: "#18181B",
-  textHex: "#18181B",
-  mutedHex: "#71717A",
-  borderHex: "#E4E4E7",
+  accentHex: "#252A34",
+  textHex: "#252A34",
+  mutedHex: "#5E6370",
+  borderHex: "#E6E2D9",
+  bandHex: "#20B8A6",
+  inkHex: "#0B7468",
+  softHex: "#DDF4F0",
+  zebraHex: "#FBFAF7",
 } as const;
 
 const FIRST_PAGE_LINE_CAPACITY = 12;
@@ -410,7 +415,7 @@ function buildReceiptPdfLayout(input: DocumentPdfInput): DocumentPdfLayout {
     {
       kind: "text",
       role: "brand",
-      text: "INVOICE FLASH",
+      text: input.issuer.legalName,
       x: PDF_MARGINS.left,
       y: 790,
     },
@@ -522,7 +527,8 @@ export function buildDocumentPdfLayout(
           : {
               kind: "text",
               role: "brand",
-              text: "INVOICE FLASH",
+              // Issuer first (FR-027): without a logo, its name heads the page.
+              text: input.issuer.legalName,
               x: PDF_MARGINS.left,
               y: 790,
             },

@@ -10,10 +10,14 @@
     "left": 48
   },
   "theme": {
-    "accentHex": "#18181B",
-    "textHex": "#18181B",
-    "mutedHex": "#71717A",
-    "borderHex": "#E4E4E7"
+    "accentHex": "#252A34",
+    "textHex": "#252A34",
+    "mutedHex": "#5E6370",
+    "borderHex": "#E6E2D9",
+    "bandHex": "#20B8A6",
+    "inkHex": "#0B7468",
+    "softHex": "#DDF4F0",
+    "zebraHex": "#FBFAF7"
   },
   "firstPageRoles": [
     "brand",
