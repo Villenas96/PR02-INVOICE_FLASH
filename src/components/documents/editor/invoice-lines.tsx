@@ -223,10 +223,10 @@ export function InvoiceLines({
           return (
             <fieldset
               key={line.localId}
-              className="grid gap-3 rounded-2xl border bg-card p-4 sm:grid-cols-2 lg:grid-cols-[minmax(12rem,1fr)_6rem_7rem_8rem_10rem_6rem_7rem_auto]"
+              className="grid gap-3 rounded-2xl border bg-card p-4 sm:grid-cols-2 2xl:grid-cols-[minmax(12rem,1fr)_6rem_7rem_8rem_10rem_6rem_7rem_auto]"
             >
               <legend className="sr-only">Línea {index + 1}</legend>
-              <div className="space-y-2 sm:col-span-2 lg:col-span-1">
+              <div className="space-y-2 sm:col-span-2 2xl:col-span-1">
                 <Label htmlFor={`description-${line.localId}`}>
                   Descripción
                 </Label>
@@ -333,7 +333,7 @@ export function InvoiceLines({
                     : "—"}
                 </output>
               </div>
-              <div className="flex flex-wrap items-end justify-end gap-2 sm:col-span-2 lg:col-span-1">
+              <div className="flex flex-wrap items-end justify-end gap-2 sm:col-span-2 2xl:col-span-1">
                 {line.catalogItemId === null ? (
                   <SaveToCatalogButton
                     line={line}

@@ -58,7 +58,9 @@ test("Básico ve la interfaz sencilla y emite con cliente y producto nuevos sin 
     page.getByRole("link", { name: "Mejorar a Pro" }).first(),
   ).toBeVisible();
   await closeNavigation(page);
-  await expect(page.getByRole("heading", { name: "Facturas" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Facturas", exact: true }),
+  ).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Nueva factura" }).first(),
   ).toBeVisible();

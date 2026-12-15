@@ -145,8 +145,11 @@ test("la gestoría acepta la invitación, solo consulta y pierde el acceso al re
   await advisorPage.getByRole("button", { name: "Aceptar invitación" }).click();
   await expect(advisorPage).toHaveURL(/\/documents$/);
   await expect(advisorPage.getByText("Gestoría · solo lectura")).toBeVisible();
+  // No create actions in the app navigation (the sidebar on desktop).
   await expect(
-    advisorPage.getByRole("link", { name: "Nueva factura" }),
+    advisorPage
+      .getByRole("complementary")
+      .getByRole("link", { name: "Nueva factura" }),
   ).toHaveCount(0);
   await expect(
     advisorPage.getByRole("button", { name: "Otros documentos" }),

@@ -8,6 +8,10 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
+      // Keyboard users must be able to scroll a table wider than the screen
+      // (axe scrollable-region-focusable).
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be reachable by keyboard.
+      tabIndex={0}
       className="relative w-full overflow-x-auto"
     >
       <table

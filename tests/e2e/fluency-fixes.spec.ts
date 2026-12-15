@@ -41,9 +41,11 @@ test("el contador pasa de 0 de 5 a 1 de 5 al emitir, sin recargar", async ({
   await saveFiscalData(page, email);
 
   // Sidebar card on desktop, top bar counter on mobile: only one is shown.
-  const counter = page.getByRole("progressbar", {
-    name: "facturas emitidas este mes",
-  });
+  // Pages may show their own usage in <main>, so read the app chrome only.
+  const counter = page
+    .getByRole("banner")
+    .or(page.getByRole("complementary"))
+    .getByRole("progressbar", { name: "facturas emitidas este mes" });
   const usage = counter.locator("xpath=..");
   await expect(counter).toHaveAttribute("aria-valuenow", "0");
   await expect(usage).toContainText("0 de 5");
