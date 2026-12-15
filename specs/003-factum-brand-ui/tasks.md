@@ -25,10 +25,10 @@ description: "Task list for 003-factum-brand-ui"
 
 **Purpose**: recursos y constantes que todo lo demás usa.
 
-- [ ] T001 [P] Copy brand art into `public/brand/factum-logo.webp`, `public/brand/factum-mark.webp`, `public/brand/factum-mascot.webp` (from the canvas assets) and delete unused Next sample SVGs in `public/` (`file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`) if nothing references them
-- [ ] T002 [P] Generate `src/app/icon.png` (512 px) and `src/app/apple-icon.png` (180 px) from the mark and delete `src/app/favicon.ico`
-- [ ] T003 [P] Create `src/lib/brand.ts` with `BRAND_NAME`, `BRAND_TAGLINE`, `BRAND_TOKENS` (CSS variable values, `textPairs`, `controlPairs`, status chip colours from data-model.md §1–§2) and a pure `contrastRatio(hexA, hexB)` helper
-- [ ] T004 Exclude `brand/`, `icon.png` and `apple-icon.png` from the matcher in `src/middleware.ts` (R4)
+- [x] T001 [P] Copy brand art into `public/brand/factum-logo.webp`, `public/brand/factum-mark.webp`, `public/brand/factum-mascot.webp` (from the canvas assets) and delete unused Next sample SVGs in `public/` (`file.svg`, `globe.svg`, `next.svg`, `vercel.svg`, `window.svg`) if nothing references them
+- [x] T002 [P] Generate `src/app/icon.png` (512 px) and `src/app/apple-icon.png` (180 px) from the mark and delete `src/app/favicon.ico`
+- [x] T003 [P] Create `src/lib/brand.ts` with `BRAND_NAME`, `BRAND_TAGLINE`, `BRAND_TOKENS` (CSS variable values, `textPairs`, `controlPairs`, status chip colours from data-model.md §1–§2) and a pure `contrastRatio(hexA, hexB)` helper
+- [x] T004 Exclude `brand/`, `icon.png` and `apple-icon.png` from the matcher in `src/middleware.ts` (R4)
 
 ---
 
@@ -36,17 +36,17 @@ description: "Task list for 003-factum-brand-ui"
 
 **Purpose**: tokens, tipografía y componentes base que heredan todas las pantallas.
 
-- [ ] T005 Replace token values in `src/app/globals.css` `:root` with the brand palette (data-model §1), add `--brand-ink`, `--brand-soft`, `--brand-ink-on-dark`, `--surface-sunken`, set `--radius: 0.75rem`, remove the `.dark` block and `@custom-variant dark` (R1, R2), map `--font-sans`/`--font-heading` to Nunito and add a global focus-visible style (2 px `--ring` + `--brand-soft` halo)
-- [ ] T006 Load Nunito (`latin`, `latin-ext`, `display: swap`) with `next/font/google` in `src/app/layout.tsx`, keep Geist Mono, set metadata title template `%s · FACTUM` and description from `BRAND_TAGLINE` (R3, R9)
-- [ ] T007 [P] Update `src/components/ui/button.tsx` variants and sizes per contracts (`default`/`lg` 44 px, `sm` 36 px, `icon` 44, `icon-sm` 36; default turquoise with `#1B1F27` text, secondary graphite, outline white with `--input` border, destructive white/red, link `--brand-ink`)
-- [ ] T008 [P] Add `success`, `warning`, `info`, `danger`, `neutral` variants to `src/components/ui/badge.tsx` (24 px high, 13 px/800)
-- [ ] T009 [P] Create `src/components/ui/card.tsx` (`tone: surface | graphite`, `padding: md | lg`, `rounded-2xl`)
-- [ ] T010 [P] Restyle form controls to 44 px, `--input` border and `--surface-sunken` fill in `src/components/ui/input.tsx`, `src/components/ui/textarea.tsx`, `src/components/ui/select.tsx`, `src/components/ui/combobox.tsx`
-- [ ] T011 [P] Create `src/components/brand/brand-logo.tsx` (`variant`, `withName`, `size`, `href`) per contracts
-- [ ] T012 [P] Create `src/components/brand/mascot.tsx` (`size`, `speech`, decorative image) per contracts
-- [ ] T013 [P] Create `src/components/documents/payment-status-badge.tsx` mapping `paid|pending|partial|overdue|draft` to label + badge variant (data-model §2)
-- [ ] T014 [P] Unit test `tests/unit/brand-contrast.test.ts`: every `BRAND_TOKENS.textPairs` ≥ 4.5:1 (3:1 large), every control/focus pair ≥ 3:1, `--primary` never used as text on light, and `globals.css` `:root` values equal `BRAND_TOKENS`
-- [ ] T015 [P] Unit test `tests/unit/mascot-usage.test.ts`: scan `src/` and fail if `brand/mascot` is imported outside the allow-list (onboarding wizard, onboarding banner, initial empty states, payment success, landing)
+- [x] T005 Replace token values in `src/app/globals.css` `:root` with the brand palette (data-model §1), add `--brand-ink`, `--brand-soft`, `--brand-ink-on-dark`, `--surface-sunken`, set `--radius: 0.75rem`, remove the `.dark` block and `@custom-variant dark` (R1, R2), map `--font-sans`/`--font-heading` to Nunito and add a global focus-visible style (2 px `--ring` + `--brand-soft` halo)
+- [x] T006 Load Nunito (`latin`, `latin-ext`, `display: swap`) with `next/font/google` in `src/app/layout.tsx`, keep Geist Mono, set metadata title template `%s · FACTUM` and description from `BRAND_TAGLINE` (R3, R9)
+- [x] T007 [P] Update `src/components/ui/button.tsx` variants and sizes per contracts (`default`/`lg` 44 px, `sm` 36 px, `icon` 44, `icon-sm` 36; default turquoise with `#1B1F27` text, secondary graphite, outline white with `--input` border, destructive white/red, link `--brand-ink`)
+- [x] T008 [P] Add `success`, `warning`, `info`, `danger`, `neutral` variants to `src/components/ui/badge.tsx` (24 px high, 13 px/800)
+- [x] T009 [P] Create `src/components/ui/card.tsx` (`tone: surface | graphite`, `padding: md | lg`, `rounded-2xl`)
+- [x] T010 [P] Restyle form controls to 44 px, `--input` border and `--surface-sunken` fill in `src/components/ui/input.tsx`, `src/components/ui/textarea.tsx`, `src/components/ui/select.tsx`, `src/components/ui/combobox.tsx`
+- [x] T011 [P] Create `src/components/brand/brand-logo.tsx` (`variant`, `withName`, `size`, `href`) per contracts
+- [x] T012 [P] Create `src/components/brand/mascot.tsx` (`size`, `speech`, decorative image) per contracts
+- [x] T013 [P] Create `src/components/documents/payment-status-badge.tsx` mapping `paid|pending|partial|overdue|draft` to label + badge variant (data-model §2)
+- [x] T014 [P] Unit test `tests/unit/brand-contrast.test.ts`: every `BRAND_TOKENS.textPairs` ≥ 4.5:1 (3:1 large), every control/focus pair ≥ 3:1, `--primary` never used as text on light, and `globals.css` `:root` values equal `BRAND_TOKENS`
+- [x] T015 [P] Unit test `tests/unit/mascot-usage.test.ts`: scan `src/` and fail if `brand/mascot` is imported outside the allow-list (onboarding wizard, onboarding banner, initial empty states, payment success, landing)
 
 **Checkpoint**: la app compila con la nueva paleta y tipografía; las pantallas existentes ya se ven en tonos FACTUM.
 
