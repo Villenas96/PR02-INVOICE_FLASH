@@ -35,7 +35,7 @@ const KIND_LABELS: Record<Kind, string> = {
 };
 
 const selectClass =
-  "h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
+  "h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold";
 
 function detail(method: CollectionMethod): string | null {
   switch (method.kind) {
@@ -296,10 +296,10 @@ export function CollectionMethodSettings() {
   return (
     <section
       aria-labelledby="collection-methods-title"
-      className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
     >
       <div>
-        <h2 id="collection-methods-title" className="font-semibold">
+        <h2 id="collection-methods-title" className="font-extrabold">
           Métodos de cobro
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">

@@ -19,7 +19,7 @@ export function createStripeClient(secretKey = getStripeSecretKey()): Stripe {
   return new Stripe(secretKey, {
     httpClient: Stripe.createFetchHttpClient(),
     maxNetworkRetries: 2,
-    appInfo: { name: "Factum" },
+    appInfo: { name: "FACTUM" },
   });
 }
 

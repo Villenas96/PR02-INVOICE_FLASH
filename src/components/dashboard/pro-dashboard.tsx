@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -16,6 +17,7 @@ import {
 import { apiRequest } from "@/lib/api/client";
 import { type ExportPeriod, resolvePeriod } from "@/lib/exports/period";
 import { createCents, formatEur } from "@/lib/money";
+import { cn } from "@/lib/utils";
 
 import { InvoicedVsCollectedChart, type MonthlyPoint } from "./pro-charts";
 
@@ -71,19 +73,36 @@ function Tile({
   label,
   value,
   hint,
+  tone = "surface",
 }: {
   label: string;
   value: string;
   hint?: string;
+  tone?: "surface" | "graphite";
 }) {
+  const dark = tone === "graphite";
   return (
-    <div className="rounded-xl border bg-card p-4 shadow-sm">
-      <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="mt-1 text-2xl font-semibold">{value}</p>
+    <Card tone={tone}>
+      <p
+        className={cn(
+          "text-xs font-extrabold tracking-[0.12em] uppercase",
+          dark ? "text-[#FFB4A8]" : "text-brand-ink",
+        )}
+      >
+        {label}
+      </p>
+      <p className="mt-2 text-2xl font-black tabular-nums">{value}</p>
       {hint ? (
-        <p className="mt-1 text-xs text-muted-foreground">{hint}</p>
+        <p
+          className={cn(
+            "mt-1 text-xs font-semibold",
+            dark ? "text-[#C9CCD3]" : "text-muted-foreground",
+          )}
+        >
+          {hint}
+        </p>
       ) : null}
-    </div>
+    </Card>
   );
 }
 
@@ -150,7 +169,7 @@ export function ProDashboard() {
     <div className="space-y-6">
       <section
         aria-labelledby="period-title"
-        className="flex flex-wrap items-end gap-4 rounded-xl border bg-card p-4 shadow-sm"
+        className="flex flex-wrap items-end gap-4 rounded-2xl border bg-card p-4"
       >
         <h2 id="period-title" className="sr-only">
           Periodo
@@ -159,7 +178,7 @@ export function ProDashboard() {
           <Label htmlFor="dashboard-period">Periodo</Label>
           <select
             id="dashboard-period"
-            className="h-8 rounded-lg border border-input bg-background px-2.5 text-sm"
+            className="h-11 rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold"
             value={preset}
             onChange={(event) =>
               choose(event.target.value as ExportPeriod | "all" | "custom")
@@ -205,7 +224,7 @@ export function ProDashboard() {
       ) : null}
 
       <section aria-labelledby="figures-title" className="space-y-3">
-        <h2 id="figures-title" className="text-lg font-semibold">
+        <h2 id="figures-title" className="text-xl font-black">
           Resumen del periodo
         </h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -216,16 +235,20 @@ export function ProDashboard() {
           />
           <Tile label="Cobrado" value={euros(totals?.paid_cents ?? 0)} />
           <Tile label="Pendiente" value={euros(totals?.pending_cents ?? 0)} />
-          <Tile label="Vencido" value={euros(totals?.overdue_cents ?? 0)} />
+          <Tile
+            label="Vencido"
+            tone="graphite"
+            value={euros(totals?.overdue_cents ?? 0)}
+          />
         </div>
       </section>
 
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <section
           aria-labelledby="taxes-title"
-          className="rounded-xl border bg-card p-5 shadow-sm"
+          className="rounded-2xl border bg-card p-5"
         >
-          <h2 id="taxes-title" className="mb-3 text-lg font-semibold">
+          <h2 id="taxes-title" className="mb-3 text-xl font-black">
             Impuestos repercutidos
           </h2>
           {totals && totals.tax_collected.length > 0 ? (
@@ -243,10 +266,10 @@ export function ProDashboard() {
                     <TableCell>
                       {tax.name} {Number(tax.rate).toLocaleString("es-ES")} %
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-right tabular-nums">
                       {euros(tax.base_cents)}
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-right tabular-nums">
                       {euros(tax.tax_cents)}
                     </TableCell>
                   </TableRow>
@@ -262,9 +285,9 @@ export function ProDashboard() {
 
         <section
           aria-labelledby="treasury-title"
-          className="space-y-3 rounded-xl border bg-card p-5 shadow-sm"
+          className="space-y-3 rounded-2xl border bg-card p-5"
         >
-          <h2 id="treasury-title" className="text-lg font-semibold">
+          <h2 id="treasury-title" className="text-xl font-black">
             Tesorería
           </h2>
           {treasury ? (
@@ -276,7 +299,7 @@ export function ProDashboard() {
                     ? ` (${formattedDate(treasury.balance_on)})`
                     : ""}
                 </dt>
-                <dd className="font-medium">
+                <dd className="font-extrabold tabular-nums">
                   {treasury.balance_cents === null
                     ? "Sin extracto"
                     : euros(treasury.balance_cents)}
@@ -286,13 +309,15 @@ export function ProDashboard() {
                 <dt className="text-muted-foreground">
                   Cobros previstos a 30 días
                 </dt>
-                <dd className="font-medium">
+                <dd className="font-extrabold tabular-nums">
                   {euros(treasury.expected_30_days_cents)}
                 </dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-muted-foreground">Ya vencido</dt>
-                <dd className="font-medium">{euros(treasury.overdue_cents)}</dd>
+                <dd className="font-extrabold tabular-nums">
+                  {euros(treasury.overdue_cents)}
+                </dd>
               </div>
             </dl>
           ) : (
@@ -301,7 +326,10 @@ export function ProDashboard() {
           {treasury && treasury.balance_cents === null ? (
             <p className="text-xs text-muted-foreground">
               Importa un extracto en{" "}
-              <Link className="underline" href="/reconciliation">
+              <Link
+                className="font-bold text-brand-ink underline"
+                href="/reconciliation"
+              >
                 Conciliación
               </Link>{" "}
               para ver el saldo.
@@ -312,9 +340,9 @@ export function ProDashboard() {
 
       <section
         aria-labelledby="chart-title"
-        className="rounded-xl border bg-card p-5 shadow-sm"
+        className="rounded-2xl border bg-card p-5"
       >
-        <h2 id="chart-title" className="mb-3 text-lg font-semibold">
+        <h2 id="chart-title" className="mb-3 text-xl font-black">
           Facturado y cobrado · 12 meses
         </h2>
         <InvoicedVsCollectedChart data={monthly} />
@@ -322,9 +350,9 @@ export function ProDashboard() {
 
       <section
         aria-labelledby="top-title"
-        className="rounded-xl border bg-card p-5 shadow-sm"
+        className="rounded-2xl border bg-card p-5"
       >
-        <h2 id="top-title" className="mb-3 text-lg font-semibold">
+        <h2 id="top-title" className="mb-3 text-xl font-black">
           Mejores clientes
         </h2>
         {clients.length === 0 ? (
@@ -342,7 +370,7 @@ export function ProDashboard() {
                   {index + 1}.{" "}
                   {client.client_id ? (
                     <Link
-                      className="underline-offset-4 hover:underline"
+                      className="font-bold text-brand-ink underline-offset-4 hover:underline"
                       href={`/clients/${client.client_id}`}
                     >
                       {client.name}
@@ -354,7 +382,7 @@ export function ProDashboard() {
                     {client.invoice_count} facturas
                   </span>
                 </span>
-                <span className="font-medium">
+                <span className="font-extrabold tabular-nums">
                   {euros(client.invoiced_cents)}
                 </span>
               </li>

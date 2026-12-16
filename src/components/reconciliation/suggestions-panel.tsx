@@ -125,9 +125,9 @@ export function SuggestionsPanel({
   return (
     <section
       aria-labelledby="suggestions-title"
-      className="rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="rounded-2xl border bg-card p-5 sm:p-6"
     >
-      <h2 id="suggestions-title" className="text-lg font-semibold">
+      <h2 id="suggestions-title" className="text-lg font-extrabold">
         Sugerencias
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">

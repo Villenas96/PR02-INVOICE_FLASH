@@ -376,14 +376,14 @@ export function DocumentActions({
   }
 
   return (
-    <section className="space-y-5 rounded-xl border bg-card p-5 shadow-sm">
-      <h2 className="font-semibold">Acciones</h2>
+    <section className="space-y-5 rounded-2xl border bg-card p-5">
+      <h2 className="text-lg font-black">Acciones</h2>
 
       {documentType === "proforma" && !proformaToInvoice ? (
         <p className="text-sm text-muted-foreground">
           Esta proforma ya se convirtió en factura.{" "}
           <Link
-            className="underline-offset-4 hover:underline"
+            className="font-bold text-brand-ink underline-offset-4 hover:underline"
             href={`/documents/${
               conversions.find((target) => target.doc_type === "invoice")?.id
             }`}
@@ -397,7 +397,7 @@ export function DocumentActions({
         <p className="text-sm text-muted-foreground">
           Albarán facturado en{" "}
           <Link
-            className="underline-offset-4 hover:underline"
+            className="font-bold text-brand-ink underline-offset-4 hover:underline"
             href={`/documents/${invoicedBy.id}`}
           >
             {invoicedBy.full_number ?? "un borrador de factura"}

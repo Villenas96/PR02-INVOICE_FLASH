@@ -25,7 +25,8 @@ export default async function NewDocumentPage({
           <p className="text-sm font-medium text-muted-foreground">
             {initialType === "invoice" ? "Nueva factura" : `Nuevo documento`}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <p className="eyebrow">Borrador · el número se asigna al emitir</p>
+          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
             {initialType === "invoice"
               ? "Prepara tu factura"
               : `Prepara tu ${label.toLowerCase()}`}

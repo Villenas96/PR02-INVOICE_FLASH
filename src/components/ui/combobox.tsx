@@ -201,7 +201,7 @@ export function Combobox<T>({
           aria-invalid={invalid || undefined}
           disabled={disabled}
           className={cn(
-            "h-auto min-h-9 w-full justify-between gap-2 px-3 py-1.5 text-left font-normal",
+            "h-auto min-h-11 w-full justify-between gap-2 px-3 py-1.5 text-left font-normal",
             className,
           )}
           {...aria}

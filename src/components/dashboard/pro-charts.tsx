@@ -61,8 +61,16 @@ export function InvoicedVsCollectedChart({ data }: { data: MonthlyPoint[] }) {
           />
           <ChartTooltip content={<ChartTooltipContent />} />
           <ChartLegend content={<ChartLegendContent />} />
-          <Bar dataKey="invoiced" fill="var(--color-invoiced)" radius={3} />
-          <Bar dataKey="collected" fill="var(--color-collected)" radius={3} />
+          <Bar
+            dataKey="invoiced"
+            fill="var(--color-invoiced)"
+            radius={[6, 6, 0, 0]}
+          />
+          <Bar
+            dataKey="collected"
+            fill="var(--color-collected)"
+            radius={[6, 6, 0, 0]}
+          />
         </BarChart>
       </ChartContainer>
       <figcaption className="sr-only">

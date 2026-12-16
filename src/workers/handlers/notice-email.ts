@@ -103,11 +103,11 @@ export async function renderNotice(
     const url = new URL(notice.href ?? "/dashboard", appBaseUrl).toString();
     return {
       subject: notice.title,
-      text: `${notice.body}\n\nAbrir Invoice Flash: ${url}`,
+      text: `${notice.body}\n\nAbrir FACTUM: ${url}`,
       html: renderEmailLayout({
         title: notice.title,
         bodyHtml: paragraph(notice.body),
-        action: { label: "Abrir Invoice Flash", url },
+        action: { label: "Abrir FACTUM", url },
       }),
     };
   }

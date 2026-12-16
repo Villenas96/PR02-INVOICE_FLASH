@@ -169,7 +169,9 @@ test("un enlace público se ve al primer intento sin cuenta, se puede desactivar
   const anonymousContext = await browser.newContext();
   const anonymousPage = await anonymousContext.newPage();
   await anonymousPage.goto(shareUrl);
-  await expect(anonymousPage.getByText("2026-0001")).toBeVisible();
+  await expect(
+    anonymousPage.getByRole("heading", { name: "2026-0001", exact: true }),
+  ).toBeVisible();
   await expectAccessible(anonymousPage);
   await expectResponsive(anonymousPage);
 

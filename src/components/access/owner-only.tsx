@@ -21,8 +21,8 @@ export async function OwnerOnly({ children }: { children: React.ReactNode }) {
     return children;
   }
   return (
-    <section className="mx-auto max-w-xl rounded-xl border bg-card p-6 text-center shadow-sm">
-      <h1 className="text-xl font-semibold">Acceso de solo lectura</h1>
+    <section className="mx-auto max-w-xl rounded-2xl border bg-card p-6 text-center">
+      <h1 className="text-xl font-extrabold">Acceso de solo lectura</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         Como gestoría puedes consultar documentos, clientes y cobros, descargar
         PDF y exportar. Los cambios los hace la empresa.

@@ -356,15 +356,15 @@ export function TransactionsPanel({
   return (
     <section
       aria-labelledby="movements-title"
-      className="rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="rounded-2xl border bg-card p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="movements-title" className="text-lg font-semibold">
+        <h2 id="movements-title" className="text-lg font-extrabold">
           Movimientos
         </h2>
         <select
           aria-label="Filtrar movimientos"
-          className="h-8 rounded-lg border border-input bg-background px-2.5 text-sm"
+          className="h-11 rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold"
           value={status}
           onChange={(event) => setStatus(event.target.value)}
         >

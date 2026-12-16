@@ -206,13 +206,23 @@ test("el panel de cobros identifica pendiente, pagada, parcial y vencida en meno
   await rows.filter({ hasText: "Parcial" }).getByRole("link").click();
   await expect(page).toHaveURL(new RegExp(partialId));
   await expect(page.getByText("Parcialmente pagada")).toBeVisible();
-  await expect(page.getByText("Pendiente 477,00 €")).toBeVisible();
+  await expect(
+    page
+      .locator("dt")
+      .filter({ hasText: /^Pendiente$/ })
+      .locator("xpath=following-sibling::dd[1]"),
+  ).toHaveText("477,00 €");
 
   await page.getByRole("button", { name: "Editar" }).click();
   await page.getByLabel("Importe cobrado").fill("777");
   await page.getByRole("button", { name: "Guardar cambios" }).click();
   await expect(page.getByText("Pagada", { exact: true })).toBeVisible();
-  await expect(page.getByText("Pendiente 0,00 €")).toBeVisible();
+  await expect(
+    page
+      .locator("dt")
+      .filter({ hasText: /^Pendiente$/ })
+      .locator("xpath=following-sibling::dd[1]"),
+  ).toHaveText("0,00 €");
 
   await page.goto("/dashboard");
   await expect(page.getByTestId("dashboard-paid-total")).toHaveText(

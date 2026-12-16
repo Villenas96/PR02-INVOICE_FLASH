@@ -9,29 +9,39 @@ export interface PlanIndicatorProps {
   usage: TypeUsageData[];
   /** Hide the «Mejorar» link (e.g. for read-only advisors). */
   canUpgrade?: boolean;
+  /** `compact`: invoice counter only, for the mobile top bar. */
+  variant?: "card" | "compact";
   className?: string;
 }
 
-function UsageBar({ usage }: { usage: TypeUsageData }) {
+function UsageBar({
+  usage,
+  compact = false,
+}: {
+  usage: TypeUsageData;
+  compact?: boolean;
+}) {
   const label = documentTypePlural(usage.document_type);
   const percentage =
     usage.limit > 0 ? Math.min((usage.used / usage.limit) * 100, 100) : 0;
   const barColor = usage.reached
     ? "bg-destructive"
     : usage.warning
-      ? "bg-amber-500"
+      ? "bg-[#B97A00]"
       : "bg-primary";
 
   return (
     <div className="space-y-1">
-      <div className="flex items-center justify-between gap-3 text-xs">
-        <span className="capitalize text-muted-foreground">{label}</span>
-        <span className="tabular-nums text-muted-foreground">
+      <p className={cn("font-bold", compact ? "text-xs" : "text-sm")}>
+        <span className="tabular-nums">
           {usage.used} de {usage.limit}
+        </span>{" "}
+        <span className="text-muted-foreground">
+          {compact ? label : `${label} este mes`}
         </span>
-      </div>
+      </p>
       <div
-        className="h-1.5 overflow-hidden rounded-full bg-muted"
+        className="h-2 overflow-hidden rounded-full bg-muted"
         role="progressbar"
         aria-label={`${label} emitidas este mes`}
         aria-valuemin={0}
@@ -56,22 +66,41 @@ export function PlanIndicator({
   planLabel,
   usage,
   canUpgrade = true,
+  variant = "card",
   className,
 }: PlanIndicatorProps) {
   const invoices = usage.find((entry) => entry.document_type === "invoice");
+  if (variant === "compact") {
+    return invoices ? (
+      <Link
+        href="/billing"
+        aria-label={`Plan ${planLabel}: ${invoices.used} de ${invoices.limit} facturas este mes`}
+        className={cn("block w-28 space-y-1 rounded-lg px-2 py-1", className)}
+      >
+        <UsageBar usage={invoices} compact />
+      </Link>
+    ) : null;
+  }
   const others = usage.filter((entry) => entry.document_type !== "invoice");
   const attention = usage.filter((entry) => entry.warning);
   const reached = attention.filter((entry) => entry.reached);
   const othersNeedAttention = others.some((entry) => entry.warning);
 
   return (
-    <div className={cn("min-w-44 space-y-1.5", className)}>
-      <div className="flex items-center justify-between gap-3 text-xs">
-        <span className="font-medium">Plan {planLabel}</span>
+    <div
+      className={cn(
+        "space-y-2.5 rounded-2xl border border-border bg-background p-4",
+        className,
+      )}
+    >
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-xs font-extrabold tracking-[0.12em] text-brand-ink uppercase">
+          Plan {planLabel}
+        </span>
         {canUpgrade && attention.length > 0 ? (
           <Link
             href="/billing"
-            className="font-medium text-primary underline-offset-4 hover:underline"
+            className="text-sm font-extrabold text-brand-ink underline underline-offset-4 hover:no-underline"
           >
             Mejorar
           </Link>
@@ -80,7 +109,7 @@ export function PlanIndicator({
       {invoices ? <UsageBar usage={invoices} /> : null}
       {others.length > 0 ? (
         <details className="group text-xs" open={othersNeedAttention}>
-          <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
+          <summary className="cursor-pointer font-bold text-muted-foreground hover:text-foreground">
             Otros documentos
           </summary>
           <div className="mt-1.5 space-y-1.5">
@@ -94,8 +123,8 @@ export function PlanIndicator({
         <p
           aria-live="polite"
           className={cn(
-            "text-xs",
-            reached.length > 0 ? "text-destructive" : "text-amber-700",
+            "text-xs font-bold",
+            reached.length > 0 ? "text-destructive" : "text-[#7A4F00]",
           )}
         >
           {reached.length > 0

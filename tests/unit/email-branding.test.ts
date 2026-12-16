@@ -39,19 +39,19 @@ function renderedSamples() {
   ];
 }
 
-describe("Factum email branding (FR-001)", () => {
+describe("FACTUM email branding (FR-001)", () => {
   it("never shows the Invoice Flash brand in any rendered email", () => {
     for (const template of renderedSamples()) {
       for (const part of [template.subject, template.text, template.html]) {
         expect(part).not.toMatch(/invoice\s*flash/i);
       }
-      expect(template.html).toContain("Factum");
+      expect(template.html).toContain("FACTUM");
     }
   });
 
-  it("names Factum in account emails", () => {
+  it("names FACTUM in account emails", () => {
     const verify = renderAuthEmailTemplate("verify_email", "https://x.test");
-    expect(verify.subject).toContain("Factum");
+    expect(verify.subject).toContain("FACTUM");
   });
 
   it("keeps every template source free of the old brand", async () => {

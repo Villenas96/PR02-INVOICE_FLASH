@@ -71,10 +71,10 @@ export function ExportHistory() {
   return (
     <section
       aria-labelledby="export-history-title"
-      className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 id="export-history-title" className="text-lg font-semibold">
+        <h2 id="export-history-title" className="text-lg font-extrabold">
           Historial
         </h2>
         <Button type="button" variant="ghost" size="sm" onClick={() => load()}>
@@ -124,7 +124,7 @@ export function ExportHistory() {
                     {EXPORT_STATUS_LABELS[item.status]}
                   </Badge>
                 </TableCell>
-                <TableCell className="text-right">
+                <TableCell className="text-right tabular-nums">
                   {item.files.length > 0
                     ? item.files.map((file) => (
                         <a

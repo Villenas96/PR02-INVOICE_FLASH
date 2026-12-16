@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { buildNavigation } from "@/lib/navigation";
+import { buildNavigation, isNavItemActive } from "@/lib/navigation";
 import type { DocumentType } from "@/lib/plan";
 
 const creatable: DocumentType[] = [
@@ -123,5 +123,33 @@ describe("buildNavigation", () => {
       creatableTypes: ["invoice", "proforma"],
     });
     expect(navigation.newDocumentTypes).toEqual(["invoice", "proforma"]);
+  });
+});
+
+describe("isNavItemActive", () => {
+  it("matches nested routes under a section", () => {
+    expect(isNavItemActive({ href: "/clients" }, "/clients", null)).toBe(true);
+    expect(isNavItemActive({ href: "/clients" }, "/clients/abc", null)).toBe(
+      true,
+    );
+    expect(isNavItemActive({ href: "/clients" }, "/clientsx", null)).toBe(
+      false,
+    );
+  });
+
+  it("matches the dashboard only on its own path", () => {
+    expect(isNavItemActive({ href: "/dashboard" }, "/dashboard", null)).toBe(
+      true,
+    );
+    expect(
+      isNavItemActive({ href: "/dashboard" }, "/dashboard/other", null),
+    ).toBe(false);
+  });
+
+  it("matches typed document entries only for that type", () => {
+    const item = { href: "/documents?type=quote" };
+    expect(isNavItemActive(item, "/documents", "quote")).toBe(true);
+    expect(isNavItemActive(item, "/documents", "invoice")).toBe(false);
+    expect(isNavItemActive(item, "/documents/1", "quote")).toBe(false);
   });
 });

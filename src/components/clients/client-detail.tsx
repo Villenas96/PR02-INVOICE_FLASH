@@ -313,7 +313,7 @@ function RemindersToggle({
   }
 
   return (
-    <div className="rounded-xl border bg-card p-4 shadow-sm">
+    <div className="rounded-2xl border bg-card p-4">
       <label className="flex items-center gap-2 text-sm">
         <input
           type="checkbox"
@@ -401,11 +401,8 @@ export function ClientDetail({ clientId }: { clientId: string }) {
 
   if (!client) {
     return (
-      <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-6">
-        <p
-          role="alert"
-          className="text-sm text-[color-mix(in_oklch,var(--destructive),var(--foreground)_35%)]"
-        >
+      <div className="rounded-xl border border-[#F3C4BD] bg-[#FBE3E0] p-6">
+        <p role="alert" className="text-sm text-destructive">
           {error ?? "No se ha podido cargar el cliente."}
         </p>
       </div>
@@ -414,16 +411,16 @@ export function ClientDetail({ clientId }: { clientId: string }) {
 
   return (
     <div className="space-y-6">
-      <section className="flex flex-col gap-5 rounded-xl border bg-card p-5 shadow-sm sm:flex-row sm:items-start sm:justify-between sm:p-6">
+      <section className="flex flex-col gap-5 rounded-2xl border bg-card p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             {client.archived_at ? (
-              <Badge variant="secondary">Archivado</Badge>
+              <Badge variant="neutral">Archivado</Badge>
             ) : (
-              <Badge variant="outline">Activo</Badge>
+              <Badge variant="success">Activo</Badge>
             )}
           </div>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight">
+          <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
             {client.name}
           </h1>
           <address className="mt-2 space-y-1 text-sm not-italic text-muted-foreground">
@@ -463,9 +460,9 @@ export function ClientDetail({ clientId }: { clientId: string }) {
         />
         <section
           aria-labelledby="client-logo-title"
-          className="rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+          className="rounded-2xl border bg-card p-5 sm:p-6"
         >
-          <h2 id="client-logo-title" className="font-semibold">
+          <h2 id="client-logo-title" className="font-extrabold">
             Logotipo del cliente
           </h2>
           <p className="mt-1 mb-4 text-sm text-muted-foreground">
@@ -486,26 +483,26 @@ export function ClientDetail({ clientId }: { clientId: string }) {
       </WriteOnly>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border bg-card p-5 shadow-sm">
+        <div className="rounded-2xl border bg-card p-5">
           <p className="text-sm text-muted-foreground">Pendiente de cobro</p>
           <p
-            className="mt-1 text-2xl font-semibold"
+            className="mt-1 text-2xl font-extrabold"
             data-testid="client-pending-total"
           >
             {formatEur(createCents(client.pending_cents))}
           </p>
         </div>
-        <div className="rounded-xl border bg-card p-5 shadow-sm">
+        <div className="rounded-2xl border bg-card p-5">
           <p className="text-sm text-destructive">Vencido</p>
-          <p className="mt-1 text-2xl font-semibold">
+          <p className="mt-1 text-2xl font-extrabold">
             {formatEur(createCents(client.overdue_cents))}
           </p>
         </div>
       </div>
 
-      <section className="rounded-xl border bg-card shadow-sm">
+      <section className="rounded-2xl border bg-card">
         <div className="p-5 pb-2">
-          <h2 className="font-semibold">Historial de documentos</h2>
+          <h2 className="text-lg font-black">Historial de documentos</h2>
         </div>
         {history.length === 0 ? (
           <p className="px-5 pb-5 text-sm text-muted-foreground">
@@ -527,7 +524,7 @@ export function ClientDetail({ clientId }: { clientId: string }) {
                 <TableRow key={document.id}>
                   <TableCell>
                     <Link
-                      className="font-medium underline-offset-4 hover:underline"
+                      className="font-extrabold text-brand-ink underline-offset-4 hover:underline"
                       href={`/documents/${document.id}`}
                     >
                       {document.full_number ?? "Borrador sin número"}
@@ -536,7 +533,7 @@ export function ClientDetail({ clientId }: { clientId: string }) {
                   <TableCell>{typeLabels[document.doc_type]}</TableCell>
                   <TableCell>{statusLabels[document.status]}</TableCell>
                   <TableCell>{formattedDate(document.issue_date)}</TableCell>
-                  <TableCell className="text-right font-medium">
+                  <TableCell className="text-right font-extrabold tabular-nums">
                     {formatEur(createCents(document.total_cents))}
                   </TableCell>
                 </TableRow>

@@ -1,5 +1,4 @@
 import {
-  escapeHtml,
   paragraph,
   type RenderedEmail,
   renderEmailLayout,
@@ -21,9 +20,9 @@ export function renderAdvisorInvite(input: {
   acceptUrl: string;
   expiresAt: Date;
 }): RenderedEmail {
-  const text = `${input.companyName} te invita a consultar sus documentos, clientes y cobros en Factum con acceso de solo lectura. Podrás descargar PDF y exportar sus datos, pero no modificar nada. La invitación caduca el ${dateFormatter.format(input.expiresAt)}.`;
+  const text = `${input.companyName} te invita a consultar sus documentos, clientes y cobros en FACTUM con acceso de solo lectura. Podrás descargar PDF y exportar sus datos, pero no modificar nada. La invitación caduca el ${dateFormatter.format(input.expiresAt)}.`;
   return {
-    subject: `${input.companyName} te invita como gestoría en Factum`,
+    subject: `${input.companyName} te invita como gestoría en FACTUM`,
     text: `${text}\n\nAceptar invitación: ${input.acceptUrl}`,
     html: renderEmailLayout({
       title: "Invitación de acceso para tu gestoría",
@@ -52,7 +51,8 @@ export function renderAdvisorExport(input: {
     text: `${text}\n\nDescargar: ${input.downloadUrl}`,
     html: renderEmailLayout({
       title: "Documentación para tu gestoría",
-      bodyHtml: `${paragraph(text)}<p style="margin:0 0 24px;color:#71717a;font-size:13px">${escapeHtml("Enviado desde Factum.")}</p>`,
+      eyebrow: "Gestoría",
+      bodyHtml: paragraph(text),
       action: { label: "Descargar", url: input.downloadUrl },
     }),
   };

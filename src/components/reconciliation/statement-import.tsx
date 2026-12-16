@@ -62,7 +62,7 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 const SELECT_CLASS =
-  "h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
+  "h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold";
 
 /** Bank statement import: upload, preview, confirm (FR-043). */
 export function StatementImport({ onImported }: { onImported: () => void }) {
@@ -162,10 +162,10 @@ export function StatementImport({ onImported }: { onImported: () => void }) {
   return (
     <section
       aria-labelledby="statement-title"
-      className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
     >
       <div className="space-y-1">
-        <h2 id="statement-title" className="text-lg font-semibold">
+        <h2 id="statement-title" className="text-lg font-extrabold">
           Importar extracto bancario
         </h2>
         <p className="text-sm text-muted-foreground">

@@ -40,11 +40,15 @@ test("el contador pasa de 0 de 5 a 1 de 5 al emitir, sin recargar", async ({
   await page.goto("/settings");
   await saveFiscalData(page, email);
 
+  // Sidebar card on desktop, top bar counter on mobile: only one is shown.
+  // Pages may show their own usage in <main>, so read the app chrome only.
   const counter = page
     .getByRole("banner")
+    .or(page.getByRole("complementary"))
     .getByRole("progressbar", { name: "facturas emitidas este mes" });
+  const usage = counter.locator("xpath=..");
   await expect(counter).toHaveAttribute("aria-valuenow", "0");
-  await expect(page.getByRole("banner")).toContainText("0 de 5");
+  await expect(usage).toContainText("0 de 5");
 
   await page.goto("/documents/new");
   await markPage(page);
@@ -56,7 +60,7 @@ test("el contador pasa de 0 de 5 a 1 de 5 al emitir, sin recargar", async ({
   await expect(page.getByText("Emitida", { exact: true })).toBeVisible();
 
   await expect(counter).toHaveAttribute("aria-valuenow", "1");
-  await expect(page.getByRole("banner")).toContainText("1 de 5");
+  await expect(usage).toContainText("1 de 5");
   await expectNoReload(page);
 });
 

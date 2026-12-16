@@ -115,7 +115,9 @@ test("los logotipos SVG se convierten en el navegador y el documento público re
   await expect(
     anonymousPage.getByRole("heading", { name: "Observaciones" }),
   ).toBeVisible();
-  await expectLoadedImages(anonymousPage, 2);
+  // Issuer and client logos in the document, issuer logo in the page header
+  // and the «Enviado con FACTUM» mark.
+  await expectLoadedImages(anonymousPage, 4);
   await expectAccessible(anonymousPage);
   await anonymousContext.close();
 

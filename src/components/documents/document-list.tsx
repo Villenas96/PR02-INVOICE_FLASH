@@ -9,6 +9,8 @@ import {
   DeleteDraftDialog,
   useDuplicateDocument,
 } from "@/components/documents/draft-actions";
+import { PaymentStatusBadge } from "@/components/documents/payment-status-badge";
+import { EmptyState } from "@/components/empty-state";
 import { useMutation } from "@/components/ui/async-action";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -88,13 +90,6 @@ const statusLabels: Record<DocumentStatus, string> = {
   voided: "Anulada",
 };
 
-const paymentLabels: Record<PaymentStatus, string> = {
-  overdue: "Vencida",
-  paid: "Pagada",
-  partial: "Parcial",
-  pending: "Pendiente",
-};
-
 function formattedDate(date: string): string {
   const [year, month, day] = date.split("-");
   return `${day}/${month}/${year}`;
@@ -102,16 +97,9 @@ function formattedDate(date: string): string {
 
 function statusVariant(status: DocumentStatus) {
   if (status === "voided") {
-    return "destructive" as const;
+    return "danger" as const;
   }
-  return status === "issued" ? ("default" as const) : ("secondary" as const);
-}
-
-function paymentVariant(status: PaymentStatus) {
-  if (status === "overdue") {
-    return "destructive" as const;
-  }
-  return status === "paid" ? ("default" as const) : ("outline" as const);
+  return status === "issued" ? ("outline" as const) : ("neutral" as const);
 }
 
 function DocumentRowActions({
@@ -293,7 +281,7 @@ export function DocumentList({
   return (
     <div className="space-y-5">
       {showFilters ? (
-        <div className="flex flex-col gap-3 rounded-xl border bg-card p-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4 sm:flex-row sm:items-end">
           <div className="space-y-2">
             <label
               className="text-sm font-medium"
@@ -303,7 +291,7 @@ export function DocumentList({
             </label>
             <select
               id="document-type-filter"
-              className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm sm:w-40"
+              className="h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold sm:w-40"
               value={documentType}
               onChange={(event) => setDocumentType(event.target.value)}
             >
@@ -324,7 +312,7 @@ export function DocumentList({
             </label>
             <select
               id="document-status-filter"
-              className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm sm:w-40"
+              className="h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold sm:w-40"
               value={documentStatus}
               onChange={(event) => setDocumentStatus(event.target.value)}
             >
@@ -338,11 +326,8 @@ export function DocumentList({
       ) : null}
 
       {error ? (
-        <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-4">
-          <p
-            role="alert"
-            className="text-sm text-[color-mix(in_oklch,var(--destructive),var(--foreground)_35%)]"
-          >
+        <div className="rounded-lg border border-[#F3C4BD] bg-[#FBE3E0] p-4">
+          <p role="alert" className="text-sm text-destructive">
             {error}
           </p>
           <Button
@@ -362,17 +347,25 @@ export function DocumentList({
           <span className="sr-only">Cargando documentos…</span>
         </output>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-dashed bg-card p-10 text-center">
-          <h2 className="font-semibold">Todavía no hay documentos</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Crea un borrador para preparar tu primera factura.
-          </p>
-          <Button asChild className="mt-4">
-            <Link href="/documents/new">Nueva factura</Link>
-          </Button>
-        </div>
+        documentStatus ? (
+          <EmptyState
+            title="No hay documentos con estos filtros"
+            description="Cambia el tipo o el estado para ver otros documentos."
+          />
+        ) : (
+          <EmptyState
+            initial
+            title="Todavía no hay documentos"
+            description="Crea un borrador para preparar tu primera factura. No consume numeración hasta que la emitas."
+            action={
+              <Button asChild>
+                <Link href="/documents/new">Nueva factura</Link>
+              </Button>
+            }
+          />
+        )
       ) : (
-        <div className="rounded-xl border bg-card">
+        <div className="rounded-2xl border bg-card">
           {selected.size > 0 ? (
             <div className="flex flex-wrap items-center gap-3 border-b p-3">
               <span className="text-sm">
@@ -433,7 +426,7 @@ export function DocumentList({
                       />
                     ) : null}
                     <Link
-                      className="font-medium underline-offset-4 hover:underline"
+                      className="font-extrabold text-brand-ink underline-offset-4 hover:underline"
                       href={`/documents/${document.id}`}
                     >
                       {document.full_number ?? "Borrador sin número"}
@@ -477,17 +470,15 @@ export function DocumentList({
                   </TableCell>
                   <TableCell>
                     {document.payment_status ? (
-                      <Badge variant={paymentVariant(document.payment_status)}>
-                        {paymentLabels[document.payment_status]}
-                      </Badge>
+                      <PaymentStatusBadge status={document.payment_status} />
                     ) : (
                       "—"
                     )}
                   </TableCell>
-                  <TableCell className="text-right font-medium">
+                  <TableCell className="text-right font-extrabold tabular-nums">
                     {formatEur(createCents(document.total_cents))}
                   </TableCell>
-                  <TableCell className="text-right">
+                  <TableCell className="text-right tabular-nums">
                     {readOnly ? null : (
                       <DocumentRowActions
                         document={document}

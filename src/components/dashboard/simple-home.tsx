@@ -12,7 +12,9 @@ export function SimpleHome() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
-          <h1 className="text-3xl font-semibold tracking-tight">Facturas</h1>
+          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
+            Facturas
+          </h1>
           <p className="text-sm text-muted-foreground">
             Lo cobrado, lo pendiente y lo vencido, de un vistazo.
           </p>

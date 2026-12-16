@@ -8,7 +8,7 @@ export default function ReconciliationPage() {
       <OwnerOnly>
         <div className="space-y-6">
           <div>
-            <h1 className="text-3xl font-semibold tracking-tight">
+            <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
               Conciliación
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">

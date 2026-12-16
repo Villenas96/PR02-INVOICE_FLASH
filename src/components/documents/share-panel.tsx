@@ -244,9 +244,9 @@ export function SharePanel({
   }, [loadDeliveries]);
 
   return (
-    <section className="space-y-5 rounded-xl border bg-card p-5 shadow-sm">
+    <section className="space-y-5 rounded-2xl border bg-card p-5">
       <div>
-        <h2 className="font-semibold">Compartir y enviar</h2>
+        <h2 className="text-lg font-black">Compartir y enviar</h2>
         <p className="text-sm text-muted-foreground">
           Comparte un enlace público de solo lectura o envía el documento por
           correo.

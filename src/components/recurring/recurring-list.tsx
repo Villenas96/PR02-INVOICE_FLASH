@@ -58,8 +58,8 @@ export function RecurringList() {
   }
   if (items.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed bg-card p-10 text-center">
-        <h2 className="font-semibold">
+      <div className="rounded-2xl border border-dashed border-input bg-card p-10 text-center">
+        <h2 className="text-lg font-black">
           Todavía no tienes facturas recurrentes
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -69,7 +69,7 @@ export function RecurringList() {
     );
   }
   return (
-    <div className="rounded-xl border bg-card">
+    <div className="rounded-2xl border bg-card">
       <Table>
         <TableHeader>
           <TableRow>
@@ -85,7 +85,7 @@ export function RecurringList() {
             <TableRow key={template.id}>
               <TableCell>
                 <Link
-                  className="font-medium underline-offset-4 hover:underline"
+                  className="font-extrabold text-brand-ink underline-offset-4 hover:underline"
                   href={`/recurring/${template.id}`}
                 >
                   {template.lines[0]?.description ?? "Recurrencia"}

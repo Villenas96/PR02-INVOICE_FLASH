@@ -4,6 +4,7 @@ Facturación web para autónomos y pequeños negocios (mercado español). Promes
 
 ## Active feature
 
+- `003-factum-brand-ui` — interfaz, PDF y correos con la identidad del Mini Brand Book (Marfil/Turquesa/Grafito, Nunito, logo y mascota, nombre FACTUM). Solo presentación: sin cambios de API, BD ni colas; en PDF y correos cambia el aspecto, no el contenido. Spec, plan y diseño en `specs/003-factum-brand-ui/` (spec.md, plan.md, research.md, data-model.md, contracts/ui-components.md, quickstart.md). Tokens únicos en `src/lib/brand.ts` + `src/app/globals.css`; la mascota solo en onboarding, primeros pasos y estados vacíos iniciales.
 - `002-factum-improvements` — mejoras v2 (35 mejoras de `notas.md`, 15 historias P1–P5, entrega en 5 incrementos). Spec, plan y diseño en `specs/002-factum-improvements/` (spec.md, plan.md, research.md, data-model.md, contracts/api.md, quickstart.md). Amplía y en parte modifica la v1.
 - `001-invoice-flash` — v1 en producción; `specs/001-invoice-flash/` sigue vigente en lo que la 002 no cambie.
 

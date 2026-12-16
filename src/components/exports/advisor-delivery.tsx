@@ -37,9 +37,9 @@ export function AdvisorEmailForm({
       id="advisor-email"
       onSubmit={handleSubmit}
       aria-labelledby="advisor-email-title"
-      className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
     >
-      <h2 id="advisor-email-title" className="text-lg font-semibold">
+      <h2 id="advisor-email-title" className="text-lg font-extrabold">
         Email de tu asesoría
       </h2>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -119,10 +119,10 @@ export function AdvisorScheduleForm({
     <form
       onSubmit={handleSubmit}
       aria-labelledby="advisor-schedule-title"
-      className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
     >
       <div className="space-y-1">
-        <h2 id="advisor-schedule-title" className="text-lg font-semibold">
+        <h2 id="advisor-schedule-title" className="text-lg font-extrabold">
           Envío automático a la asesoría
         </h2>
         <p className="text-sm text-muted-foreground">
@@ -151,7 +151,7 @@ export function AdvisorScheduleForm({
           <Label htmlFor="advisor-schedule-frequency">Frecuencia</Label>
           <select
             id="advisor-schedule-frequency"
-            className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold"
             value={schedule.frequency}
             onChange={(event) =>
               setSchedule({

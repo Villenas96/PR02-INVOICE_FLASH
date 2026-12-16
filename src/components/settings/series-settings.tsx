@@ -130,7 +130,7 @@ function SeriesRowEditor({
           </div>
         )}
       </TableCell>
-      <TableCell className="text-right">
+      <TableCell className="text-right tabular-nums">
         <Button
           type="button"
           size="sm"
@@ -201,7 +201,7 @@ function NewSeriesForm({
         <Label htmlFor="new-series-type">Tipo</Label>
         <select
           id="new-series-type"
-          className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold"
           value={documentType}
           onChange={(event) =>
             setDocumentType(event.target.value as DocumentType)
@@ -269,11 +269,11 @@ export function SeriesSettings({
 }: SeriesSettingsProps) {
   return (
     <section
-      className="rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="rounded-2xl border bg-card p-5 sm:p-6"
       aria-labelledby="series-title"
     >
       <div className="mb-6 space-y-1">
-        <h2 id="series-title" className="text-lg font-semibold">
+        <h2 id="series-title" className="text-lg font-extrabold">
           Series de numeración
         </h2>
         <p className="text-sm text-muted-foreground">

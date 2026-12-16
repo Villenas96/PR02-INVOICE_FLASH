@@ -131,10 +131,10 @@ export function TaxRateSettings() {
   return (
     <section
       aria-labelledby="tax-rates-title"
-      className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
     >
       <div>
-        <h2 id="tax-rates-title" className="font-semibold">
+        <h2 id="tax-rates-title" className="font-extrabold">
           Impuestos
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">

@@ -90,7 +90,7 @@ export function IssueAction({
           </Link>
         </p>
       ) : issuedDocuments / documentLimit >= 0.8 ? (
-        <p className="mt-2 max-w-md text-sm text-amber-700">
+        <p className="mt-2 max-w-md text-sm text-[#7A4F00]">
           Te quedan {documentLimit - issuedDocuments} {plural} este mes.
         </p>
       ) : null}

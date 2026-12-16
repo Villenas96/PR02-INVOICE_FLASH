@@ -64,6 +64,10 @@ test("Esencial exporta el trimestre anterior y lo envía a su asesoría", async 
   await seedIssuedInvoice(email, 1);
 
   await page.goto("/dashboard");
+  const menu = page.getByRole("button", { name: "Abrir menú" });
+  if (await menu.isVisible()) {
+    await menu.click();
+  }
   await page
     .getByRole("navigation", { name: "Principal" })
     .getByRole("link", { name: "Gestoría" })
@@ -141,9 +145,15 @@ test("la gestoría acepta la invitación, solo consulta y pierde el acceso al re
   await advisorPage.getByRole("button", { name: "Aceptar invitación" }).click();
   await expect(advisorPage).toHaveURL(/\/documents$/);
   await expect(advisorPage.getByText("Gestoría · solo lectura")).toBeVisible();
-  await expect(advisorPage.getByRole("button", { name: /Nuevo/ })).toHaveCount(
-    0,
-  );
+  // No create actions in the app navigation (the sidebar on desktop).
+  await expect(
+    advisorPage
+      .getByRole("complementary")
+      .getByRole("link", { name: "Nueva factura" }),
+  ).toHaveCount(0);
+  await expect(
+    advisorPage.getByRole("button", { name: "Otros documentos" }),
+  ).toHaveCount(0);
   await expect(advisorPage.getByText("2026-0007")).toBeVisible();
   await advisorPage.getByRole("link", { name: "2026-0007" }).click();
   await expect(

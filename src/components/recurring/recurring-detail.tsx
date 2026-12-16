@@ -125,7 +125,7 @@ export function RecurringDetail({
   }
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border bg-card p-5 shadow-sm sm:p-6">
+      <section className="rounded-2xl border bg-card p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <Badge
@@ -190,9 +190,9 @@ export function RecurringDetail({
 
       <section
         aria-labelledby="recurring-cycles-title"
-        className="rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+        className="rounded-2xl border bg-card p-5 sm:p-6"
       >
-        <h2 id="recurring-cycles-title" className="mb-3 text-lg font-semibold">
+        <h2 id="recurring-cycles-title" className="mb-3 text-lg font-extrabold">
           Documentos generados
         </h2>
         {cycles.length === 0 ? (

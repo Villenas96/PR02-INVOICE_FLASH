@@ -67,10 +67,10 @@ export function SubscriptionSettings() {
     <section
       id="subscription"
       aria-labelledby="subscription-title"
-      className="space-y-4 rounded-xl border bg-card p-5 shadow-sm sm:p-6"
+      className="space-y-4 rounded-2xl border bg-card p-5 sm:p-6"
     >
       <div>
-        <h2 id="subscription-title" className="font-semibold">
+        <h2 id="subscription-title" className="font-extrabold">
           Suscripción
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -109,7 +109,7 @@ export function SubscriptionSettings() {
           {data.status === "past_due" && data.grace_until ? (
             <div className="sm:col-span-2">
               <dt className="sr-only">Pago pendiente</dt>
-              <dd className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
+              <dd className="rounded-lg border border-[#F1D9A6] bg-[#FCEFD6] p-3 text-[#5C3B00]">
                 No hemos podido cobrar la renovación. Actualiza tu medio de pago
                 antes del {formatDate(data.grace_until)} para conservar tu plan;
                 tus datos no se borrarán en ningún caso.

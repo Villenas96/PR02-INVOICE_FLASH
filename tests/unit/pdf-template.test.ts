@@ -1,3 +1,4 @@
+import { PDFDocument } from "pdf-lib";
 import { describe, expect, it } from "vitest";
 
 import { createCents, formatEur } from "@/lib/money";
@@ -7,8 +8,10 @@ import {
   buildDocumentPdfLayout,
   type DocumentPdfInput,
 } from "@/services/pdf/template";
+import approvedContent from "../fixtures/pdf/content-parity.approved.json";
 import approvedLayout from "../fixtures/pdf/invoice-layout.approved.json";
 import invoiceFixture from "../fixtures/pdf/invoice-multipage.json";
+import { parityInputs } from "./pdf-parity-inputs";
 
 interface PdfDocumentLine {
   position: number;
@@ -69,6 +72,10 @@ interface PdfLayout {
     textHex: string;
     mutedHex: string;
     borderHex: string;
+    bandHex: string;
+    inkHex: string;
+    softHex: string;
+    zebraHex: string;
   };
   pages: Array<{
     elements: PdfLayoutElement[];
@@ -286,7 +293,7 @@ describe("professional invoice PDF template", () => {
 
     expect(pdf.getPageCount()).toBe(layout.pages.length);
     expect(pdf.getTitle()).toBe(`Factura ${invoiceFixture.fullNumber}`);
-    expect(pdf.getProducer()).toBe("Invoice Flash");
+    expect(pdf.getProducer()).toBe("FACTUM");
 
     for (const page of pdf.getPages()) {
       expect(page.getWidth()).toBeCloseTo(approvedLayout.pageSize.width, 1);
@@ -572,3 +579,45 @@ const TINY_PNG = Uint8Array.from(
   ),
   (character) => character.charCodeAt(0),
 );
+
+describe("brand redesign keeps the PDF content (SC-009)", () => {
+  const inputs = parityInputs();
+
+  it.each(Object.keys(approvedContent))(
+    "%s keeps every field and legal text it printed before",
+    (type) => {
+      const input = inputs[type];
+      expect(input).toBeDefined();
+      const layout = buildDocumentPdfLayout(
+        input as DocumentPdfInput,
+      ) as PdfLayout;
+      const text = visibleText(layout)
+        .flatMap((entry) => entry.split("\n"))
+        .map((entry) => entry.trim());
+      for (const expected of approvedContent[
+        type as keyof typeof approvedContent
+      ]) {
+        expect(text, `${type}: ${expected}`).toContain(expected);
+      }
+    },
+  );
+
+  it.each(Object.keys(approvedContent))(
+    "%s renders with the brand fonts and stays byte-identical",
+    async (type) => {
+      const input = inputs[type] as DocumentPdfInput;
+      const first = await renderDocumentPdf(input);
+      const second = await renderDocumentPdf(input);
+      expect(Buffer.from(first).equals(Buffer.from(second))).toBe(true);
+      const pdf = await PDFDocument.load(first);
+      expect(pdf.getPageCount()).toBeGreaterThan(0);
+    },
+  );
+
+  it("never prints the old product name", () => {
+    for (const input of Object.values(inputs)) {
+      const text = visibleText(buildDocumentPdfLayout(input) as PdfLayout);
+      expect(text.join("\n")).not.toMatch(/invoice\s*flash/i);
+    }
+  });
+});

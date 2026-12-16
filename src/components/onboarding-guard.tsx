@@ -32,11 +32,11 @@ export function OnboardingGuard({
     <>
       {missingFields.length > 0 ? (
         <aside
-          className="mb-6 flex flex-col gap-4 rounded-xl border border-amber-300 print:hidden bg-amber-50 p-4 text-amber-950 sm:flex-row sm:items-center sm:justify-between dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100"
+          className="mb-6 flex flex-col gap-4 rounded-2xl border border-[#F1D9A6] print:hidden bg-[#FCEFD6] p-4 text-[#5C3B00] sm:flex-row sm:items-center sm:justify-between"
           aria-labelledby="onboarding-title"
         >
           <div className="space-y-1">
-            <h2 id="onboarding-title" className="font-semibold">
+            <h2 id="onboarding-title" className="text-lg font-black">
               Completa tus datos fiscales para emitir
             </h2>
             <p className="text-sm leading-6">

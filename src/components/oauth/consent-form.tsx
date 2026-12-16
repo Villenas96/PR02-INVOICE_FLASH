@@ -101,24 +101,31 @@ export function ConsentForm() {
   return (
     <section
       aria-labelledby="consent-title"
-      className="max-w-xl space-y-5 rounded-xl border bg-card p-6 shadow-sm"
+      className="max-w-xl space-y-5 rounded-2xl border bg-card p-6"
     >
-      <h2 id="consent-title" className="text-xl font-semibold">
+      <p className="eyebrow">Permiso solicitado</p>
+      <h2 id="consent-title" className="text-2xl font-black">
         {name} quiere acceder a tu empresa
       </h2>
       <p className="text-sm text-muted-foreground">
         Si lo permites, podrá, en nombre de{" "}
         <strong>{company?.legal_name ?? "tu empresa"}</strong>:
       </p>
-      <ul className="list-disc space-y-1 pl-5 text-sm">
+      <ul className="space-y-2 text-sm font-semibold">
         {CAPABILITIES.map((capability) => (
-          <li key={capability}>{capability}</li>
+          <li key={capability} className="flex gap-2">
+            <span
+              aria-hidden="true"
+              className="mt-1.5 size-2 shrink-0 rounded-full bg-primary"
+            />
+            {capability}
+          </li>
         ))}
       </ul>
-      <p className="text-sm text-muted-foreground">
-        <strong>Emitir y anular</strong> nunca ocurre sin que lo confirmes
-        expresamente. Puedes revocar el acceso cuando quieras en Ajustes →
-        Asistentes de IA.
+      <p className="rounded-xl bg-secondary p-4 text-sm text-[#C9CCD3]">
+        <strong className="text-secondary-foreground">Emitir y anular</strong>{" "}
+        nunca ocurre sin que lo confirmes expresamente. Puedes revocar el acceso
+        cuando quieras en Ajustes → Asistentes de IA.
       </p>
       {error ? (
         <p role="alert" className="text-sm text-destructive">

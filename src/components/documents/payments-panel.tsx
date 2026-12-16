@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useReadOnly } from "@/components/access/read-only";
+import { PaymentStatusBadge } from "@/components/documents/payment-status-badge";
 import { useMutation } from "@/components/ui/async-action";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -51,21 +52,6 @@ interface PaymentsPanelProps {
   onChanged: () => Promise<void>;
 }
 
-const STATUS_LABELS: Record<PaymentStatus, string> = {
-  pending: "Pendiente",
-  partial: "Parcialmente pagada",
-  paid: "Pagada",
-  overdue: "Vencida",
-};
-const STATUS_VARIANTS: Record<
-  PaymentStatus,
-  "default" | "destructive" | "outline" | "secondary"
-> = {
-  pending: "outline",
-  partial: "secondary",
-  paid: "default",
-  overdue: "destructive",
-};
 const METHOD_LABELS: Record<PaymentMethod, string> = {
   transfer: "Transferencia",
   cash: "Efectivo",
@@ -128,7 +114,7 @@ function PaymentFields({
         <Label htmlFor={`${idPrefix}-method`}>Método</Label>
         <select
           id={`${idPrefix}-method`}
-          className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="h-11 w-full rounded-lg border border-input bg-surface-sunken px-3 text-sm font-semibold"
           value={fields.method}
           onChange={(event) =>
             onChange({
@@ -482,20 +468,19 @@ export function PaymentsPanel({
   const [editingPaymentId, setEditingPaymentId] = useState<string>();
 
   return (
-    <section className="rounded-xl border bg-card p-5 shadow-sm">
+    <section className="rounded-2xl border bg-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-semibold">Cobros</h2>
-          <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            {paymentStatus ? (
-              <Badge variant={STATUS_VARIANTS[paymentStatus]}>
-                {STATUS_LABELS[paymentStatus]}
-              </Badge>
-            ) : null}
-            <span>Cobrado {formatEur(createCents(paidCents))}</span>
-            <span>·</span>
-            <span>Pendiente {formatEur(createCents(outstandingCents))}</span>
-          </div>
+          <h2 className="text-lg font-black">Cobros</h2>
+          {paymentStatus ? (
+            <PaymentStatusBadge
+              status={paymentStatus}
+              label={
+                paymentStatus === "partial" ? "Parcialmente pagada" : undefined
+              }
+              className="mt-1"
+            />
+          ) : null}
         </div>
         {readOnly ? null : (
           <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
@@ -513,6 +498,25 @@ export function PaymentsPanel({
           </Dialog>
         )}
       </div>
+
+      <dl className="mt-4 grid gap-3 rounded-xl bg-secondary p-4 text-secondary-foreground sm:grid-cols-2">
+        <div>
+          <dt className="text-xs font-extrabold tracking-[0.12em] text-brand-ink-on-dark uppercase">
+            Cobrado
+          </dt>
+          <dd className="mt-1 text-2xl font-black tabular-nums">
+            {formatEur(createCents(paidCents))}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs font-extrabold tracking-[0.12em] text-[#FFD48A] uppercase">
+            Pendiente
+          </dt>
+          <dd className="mt-1 text-2xl font-black tabular-nums">
+            {formatEur(createCents(outstandingCents))}
+          </dd>
+        </div>
+      </dl>
 
       {payments.length === 0 ? (
         <p className="mt-4 text-sm text-muted-foreground">
@@ -542,11 +546,11 @@ export function PaymentsPanel({
                     </Badge>
                   ) : null}
                 </TableCell>
-                <TableCell className="text-right font-medium">
+                <TableCell className="text-right font-extrabold tabular-nums">
                   {formatEur(createCents(payment.amount_cents))}
                 </TableCell>
                 {readOnly ? null : (
-                  <TableCell className="text-right">
+                  <TableCell className="text-right tabular-nums">
                     <div className="flex justify-end gap-1">
                       <Dialog
                         open={editingPaymentId === payment.id}

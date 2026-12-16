@@ -80,13 +80,13 @@ export function RemindersPanel({
   return (
     <section
       aria-labelledby="reminders-title"
-      className="space-y-3 rounded-xl border bg-card p-5 shadow-sm"
+      className="space-y-3 rounded-2xl border bg-card p-5"
     >
-      <h2 id="reminders-title" className="font-semibold">
+      <h2 id="reminders-title" className="font-extrabold">
         Recordatorios de pago
       </h2>
       {warningText ? (
-        <output className="block rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
+        <output className="block rounded-lg border border-[#F1D9A6] bg-[#FCEFD6] p-3 text-sm text-[#5C3B00]">
           {warningText}
         </output>
       ) : null}

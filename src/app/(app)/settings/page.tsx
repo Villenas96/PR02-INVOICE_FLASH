@@ -9,7 +9,7 @@ export default function SettingsPage() {
           <p className="text-sm font-medium text-muted-foreground">
             Configuración
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
             Tu negocio, listo para facturar
           </h1>
           <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
