@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 import postgres from "postgres";
 import { appOrigin, testEmail } from "./environment";
 
@@ -210,4 +210,65 @@ export async function chooseLineTax(
   await expect(line.getByRole("combobox", { name: "Impuesto" })).toContainText(
     label,
   );
+}
+
+/** Constitution: every action shows visible feedback in under 100 ms. */
+const FEEDBACK_DEADLINE_MS = 100;
+
+/**
+ * Clicks `button` and checks that its feedback is painted within the deadline.
+ *
+ * The clock runs inside the page, from the browser's own timestamp of the
+ * click to the frame that paints the change, so it includes any main-thread
+ * work that delays the user. Timing from Node would also count Playwright's
+ * actionability checks and polling, which alone exceed 100 ms on a busy runner.
+ */
+export async function expectFeedback(
+  button: Locator,
+  expected: { text: string } | { disabled: true },
+): Promise<void> {
+  const probe = await button.evaluateHandle((element, feedback) => {
+    const isShown = () =>
+      "text" in feedback
+        ? element.textContent?.trim() === feedback.text
+        : (element as HTMLButtonElement).disabled;
+    if (isShown()) {
+      throw new Error("El botón ya mostraba la respuesta antes del clic.");
+    }
+    const elapsed = new Promise<number | null>((resolve) => {
+      element.addEventListener(
+        "click",
+        (event) => {
+          const giveUp = setTimeout(() => resolve(null), 5_000);
+          const check = () => {
+            if (!isShown()) {
+              return;
+            }
+            observer.disconnect();
+            clearTimeout(giveUp);
+            // The task after the next frame callback runs once it is painted.
+            requestAnimationFrame(() =>
+              setTimeout(() => resolve(performance.now() - event.timeStamp)),
+            );
+          };
+          const observer = new MutationObserver(check);
+          observer.observe(element, {
+            attributes: true,
+            characterData: true,
+            childList: true,
+            subtree: true,
+          });
+        },
+        { capture: true, once: true },
+      );
+    });
+    return { elapsed };
+  }, expected);
+
+  const [elapsed] = await Promise.all([
+    probe.evaluate(({ elapsed: result }) => result),
+    button.click(),
+  ]);
+  expect(elapsed, "El botón no mostró ninguna respuesta.").not.toBeNull();
+  expect(elapsed).toBeLessThan(FEEDBACK_DEADLINE_MS);
 }
