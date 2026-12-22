@@ -621,3 +621,198 @@ describe("brand redesign keeps the PDF content (SC-009)", () => {
     }
   });
 });
+
+describe("payment and notes never leave the page", () => {
+  /** Boxes end 10pt below their last line and must clear the page number. */
+  const LOWEST_BOX_EDGE = 40;
+  const RATES = ["21.00", "10.00", "4.00", "7.50", "5.00", "2.00", "1.00", "0"];
+
+  function longInput(options: {
+    lines: number;
+    rates: number;
+    notes: string | null;
+    documentType?: "invoice" | "proforma";
+    instructions?: string;
+  }): DocumentPdfInput {
+    const base = parityInputs().invoice as DocumentPdfInput;
+    const [line] = base.lines;
+    return {
+      ...base,
+      documentType: options.documentType ?? "invoice",
+      lines: Array.from({ length: options.lines }, (_, index) => ({
+        ...(line as DocumentPdfInput["lines"][number]),
+        position: index + 1,
+        taxRate: RATES[index % options.rates] as string,
+      })),
+      taxBreakdown: RATES.slice(0, Math.min(options.rates, options.lines)).map(
+        (rate) => ({ name: "IVA", rate, baseCents: 1_000, taxCents: 100 }),
+      ),
+      notes: options.notes,
+      ...(options.instructions
+        ? {
+            payment: {
+              kind: "other" as const,
+              label: "Otro",
+              instructions: options.instructions,
+            },
+          }
+        : {}),
+    };
+  }
+
+  function words(count: number): string[] {
+    return Array.from({ length: count }, (_, index) => `palabra${index}`);
+  }
+
+  function boxes(layout: PdfLayout, role: string): PdfTextElement[] {
+    return layout.pages
+      .flatMap((page) => page.elements)
+      .filter(
+        (element): element is PdfTextElement =>
+          element.kind === "text" && element.role === role,
+      );
+  }
+
+  /** Box text without each box's own heading line. */
+  function bodyWords(elements: PdfTextElement[]): string[] {
+    return elements.flatMap((element) =>
+      element.text.split("\n").slice(1).join(" ").split(/\s+/).filter(Boolean),
+    );
+  }
+
+  function expectInsidePages(layout: PdfLayout): void {
+    for (const page of layout.pages) {
+      const totals = page.elements.find((entry) => entry.role === "totals");
+      const columns = new Set<number>();
+      for (const element of page.elements) {
+        if (
+          element.kind !== "text" ||
+          (element.role !== "payment" && element.role !== "notes")
+        ) {
+          continue;
+        }
+        const bottom = element.y - (element.text.split("\n").length - 1) * 13;
+        expect(bottom - 10).toBeGreaterThanOrEqual(LOWEST_BOX_EDGE);
+        // The box starts 14pt above its first line; the total bar ends 43pt
+        // below the first totals line.
+        expect(element.y + 14).toBeLessThanOrEqual(
+          totals ? totals.y - 43 : 770,
+        );
+        expect(columns.has(element.x)).toBe(false);
+        columns.add(element.x);
+      }
+    }
+  }
+
+  const cases = [1, 2, 6, 8, 9, 12, 13, 26, 40].flatMap((lines) =>
+    [1, 3, 8].flatMap((rates) =>
+      [0, 40, 200, 600].map((count) => ({ lines, rates, count })),
+    ),
+  );
+
+  it.each(cases)(
+    "$lines lines, $rates tax rates and $count words of notes",
+    ({ lines, rates, count }) => {
+      for (const documentType of ["invoice", "proforma"] as const) {
+        const expected = words(count);
+        const layout = buildDocumentPdfLayout(
+          longInput({
+            lines,
+            rates,
+            documentType,
+            notes: expected.join(" ") || null,
+          }),
+        ) as PdfLayout;
+
+        expectInsidePages(layout);
+        expect(bodyWords(boxes(layout, "notes"))).toEqual(expected);
+        expect(boxes(layout, "payment")).toHaveLength(
+          documentType === "invoice" ? 1 : 0,
+        );
+        layout.pages.forEach((page, index) => {
+          expect(
+            visibleText({ ...layout, pages: [page] }).join("\n"),
+          ).toContain(`Página ${index + 1} de ${layout.pages.length}`);
+        });
+      }
+    },
+  );
+
+  it("keeps short notes on one page, where they always were", () => {
+    const layout = buildDocumentPdfLayout(
+      longInput({ lines: 2, rates: 1, notes: "Gracias por su confianza." }),
+    ) as PdfLayout;
+
+    expect(layout.pages).toHaveLength(1);
+    expect(boxes(layout, "notes")[0]?.y).toBe(200);
+    expect(boxes(layout, "payment")[0]?.y).toBe(200);
+  });
+
+  it("uses the free space above before adding a page", () => {
+    const layout = buildDocumentPdfLayout(
+      longInput({ lines: 1, rates: 1, notes: words(80).join(" ") }),
+    ) as PdfLayout;
+
+    expect(layout.pages).toHaveLength(1);
+    expect(boxes(layout, "notes")[0]?.y).toBeGreaterThan(200);
+  });
+
+  it("labels the notes that continue on another page", () => {
+    const headings = boxes(
+      buildDocumentPdfLayout(
+        longInput({ lines: 8, rates: 1, notes: words(200).join(" ") }),
+      ) as PdfLayout,
+      "notes",
+    ).map((element) => element.text.split("\n")[0]);
+
+    expect(headings[0]).toBe("Observaciones");
+    expect(headings.length).toBeGreaterThan(1);
+    expect(new Set(headings.slice(1))).toEqual(
+      new Set(["Observaciones (continuación)"]),
+    );
+  });
+
+  it("keeps very long payment instructions and multi-line notes", () => {
+    const instructions = words(700);
+    const notes = words(300);
+    const layout = buildDocumentPdfLayout(
+      longInput({
+        lines: 8,
+        rates: 8,
+        notes: notes.join("\n"),
+        instructions: instructions.join(" "),
+      }),
+    ) as PdfLayout;
+
+    expectInsidePages(layout);
+    expect(bodyWords(boxes(layout, "notes"))).toEqual(notes);
+    expect(bodyWords(boxes(layout, "payment")).slice(-700)).toEqual(
+      instructions,
+    );
+  });
+
+  it("breaks words wider than the box instead of losing their end", () => {
+    const url = `https://example.test/${"a1b2c3".repeat(40)}`;
+    const layout = buildDocumentPdfLayout(
+      longInput({ lines: 1, rates: 1, notes: `Contrato: ${url}` }),
+    ) as PdfLayout;
+    const [notes] = boxes(layout, "notes");
+
+    const printed = notes?.text.split("\n") ?? [];
+    expect(Math.max(...printed.map((line) => line.length))).toBeLessThanOrEqual(
+      52,
+    );
+    expect(printed.join("")).toContain(url);
+  });
+
+  it("renders every planned page", async () => {
+    const input = longInput({
+      lines: 8,
+      rates: 8,
+      notes: words(500).join(" "),
+    });
+    const pdf = await PDFDocument.load(await renderDocumentPdf(input));
+
+    expect(pdf.getPageCount()).toBe(buildDocumentPdfLayout(input).pages.length);
+  });
+});

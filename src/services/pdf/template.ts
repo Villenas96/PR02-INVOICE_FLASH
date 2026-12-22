@@ -33,6 +33,20 @@ const LAST_PAGE_LINE_CAPACITY = 14;
 const TABLE_HEADER_HEIGHT = 24;
 const TABLE_ROW_HEIGHT = 22;
 
+/** Payment and notes boxes, as drawn by the renderer. */
+const BOX_LINE_HEIGHT = 13;
+/** Lowest baseline of a box's last line that still clears the page number. */
+const BOX_LAST_LINE_Y = 54;
+/** Where the boxes start when their text is short enough. */
+const BOX_DEFAULT_Y = 200;
+/** Where the boxes start on a page that only carries them. */
+const BOX_PAGE_Y = 746;
+/** Distance from the first totals line to the boxes under the total bar. */
+const BOX_TOTALS_GAP = 60;
+/** Heading plus two lines: below this, notes start on the next page. */
+const MIN_NOTES_LINES = 3;
+const RIGHT_COLUMN_X = 310;
+
 export interface DocumentPdfLine {
   position: number;
   description: string;
@@ -289,11 +303,25 @@ function logoElement(
   return { kind: "image", role, x, y: box.top - size.height, ...size };
 }
 
+/** Cuts a word that no line could hold (a long URL, for example). */
+function splitLongWord(word: string, width: number): string[] {
+  const characters = [...word];
+  const pieces: string[] = [];
+  for (let start = 0; start < characters.length; start += width) {
+    pieces.push(characters.slice(start, start + width).join(""));
+  }
+  return pieces;
+}
+
 function wrapText(text: string, width = WRAP_CHARACTERS): string[] {
   return text.split("\n").flatMap((paragraph) => {
     const lines: string[] = [];
     let current = "";
-    for (const word of paragraph.split(/\s+/).filter(Boolean)) {
+    const words = paragraph
+      .split(/\s+/)
+      .filter(Boolean)
+      .flatMap((word) => splitLongWord(word, width));
+    for (const word of words) {
       if (current && `${current} ${word}`.length > width) {
         lines.push(current);
         current = word;
@@ -310,9 +338,8 @@ function formatIban(iban: string): string {
   return iban.replace(/(.{4})(?=.)/g, "$1 ");
 }
 
-function paymentText(input: DocumentPdfInput): string {
+function paymentLines(input: DocumentPdfInput): string[] {
   const lines = [
-    "Pago",
     `Importe: ${formatMoney(input.totalCents)}`,
     ...(input.dueDate ? [`Vencimiento: ${formatDate(input.dueDate)}`] : []),
   ];
@@ -343,7 +370,118 @@ function paymentText(input: DocumentPdfInput): string {
         );
     }
   }
-  return lines.join("\n");
+  return lines.flatMap((line) =>
+    line.length > WRAP_CHARACTERS ? wrapText(line) : [line],
+  );
+}
+
+interface TextBox {
+  role: "payment" | "notes";
+  heading: string;
+  /** Body lines, already wrapped. */
+  lines: string[];
+}
+
+/** Lines (heading included) that fit in a box whose first line is at `y`. */
+function boxCapacity(y: number): number {
+  return Math.max(0, Math.floor((y - BOX_LAST_LINE_Y) / BOX_LINE_HEIGHT) + 1);
+}
+
+function boxElement(box: TextBox, x: number, y: number): PdfTextElement {
+  return {
+    kind: "text",
+    role: box.role,
+    text: [box.heading, ...box.lines].join("\n"),
+    x,
+    y,
+  };
+}
+
+/** Splits a box so each part, heading included, has at most its line limit. */
+function splitBox(box: TextBox, firstLimit: number, limit: number): TextBox[] {
+  const parts: TextBox[] = [
+    { ...box, lines: box.lines.slice(0, firstLimit - 1) },
+  ];
+  for (
+    let cursor = firstLimit - 1;
+    cursor < box.lines.length;
+    cursor += limit - 1
+  ) {
+    parts.push({
+      ...box,
+      heading: `${box.heading} (continuación)`,
+      lines: box.lines.slice(cursor, cursor + limit - 1),
+    });
+  }
+  return parts;
+}
+
+/**
+ * Places the payment and notes boxes below the totals. Text that does not fit
+ * there continues on extra pages, two columns per page, so nothing is ever
+ * printed outside the sheet or over the page number.
+ */
+function layoutClosingBoxes(
+  payment: TextBox | null,
+  notes: TextBox | null,
+  totalsY: number,
+): { lastPage: PdfTextElement[]; extraPages: PdfTextElement[][] } {
+  const height = (box: TextBox | null) => (box ? box.lines.length + 1 : 0);
+  const tallest = Math.max(height(payment), height(notes));
+  const highestY = totalsY - BOX_TOTALS_GAP;
+  // Short texts keep their usual place; longer ones first use the free space
+  // between it and the totals.
+  const y = Math.min(
+    highestY,
+    Math.max(BOX_DEFAULT_Y, BOX_LAST_LINE_Y + (tallest - 1) * BOX_LINE_HEIGHT),
+  );
+  const capacity = boxCapacity(y);
+  const pageCapacity = boxCapacity(BOX_PAGE_Y);
+  const lastPage: PdfTextElement[] = [];
+  const pending: TextBox[] = [];
+
+  if (payment) {
+    if (height(payment) <= capacity) {
+      lastPage.push(boxElement(payment, PDF_MARGINS.left, y));
+    } else {
+      pending.push(...splitBox(payment, pageCapacity, pageCapacity));
+    }
+  }
+  if (notes) {
+    // Notes never go ahead of a payment block that moved to the next page.
+    const startsHere =
+      pending.length === 0 &&
+      capacity >= Math.min(height(notes), MIN_NOTES_LINES);
+    const [first, ...rest] = splitBox(
+      notes,
+      startsHere ? capacity : pageCapacity,
+      pageCapacity,
+    );
+    if (first && startsHere) {
+      lastPage.push(
+        boxElement(first, payment ? RIGHT_COLUMN_X : PDF_MARGINS.left, y),
+      );
+    } else if (first) {
+      pending.push(first);
+    }
+    pending.push(...rest);
+  }
+
+  const extraPages: PdfTextElement[][] = [];
+  for (let index = 0; index < pending.length; index += 2) {
+    extraPages.push(
+      pending
+        .slice(index, index + 2)
+        .map((box, column) =>
+          boxElement(
+            box,
+            column === 0 ? PDF_MARGINS.left : RIGHT_COLUMN_X,
+            BOX_PAGE_Y,
+          ),
+        ),
+    );
+  }
+  return { lastPage, extraPages };
 }
 
 function lineTable(lines: DocumentPdfLine[], y: number): PdfTableElement {
@@ -505,11 +643,11 @@ export function buildDocumentPdfLayout(
   }
 
   const linePages = paginateLines(withSectionHeadings(input.lines));
-  const pageCount = linePages.length;
   const title = documentTitle(input.documentType);
+  let extraPages: PdfTextElement[][] = [];
   const pages = linePages.map((pageLines, pageIndex) => {
     const isFirstPage = pageIndex === 0;
-    const isLastPage = pageIndex === pageCount - 1;
+    const isLastPage = pageIndex === linePages.length - 1;
     const tableY = isFirstPage ? 500 : 746;
     const elements: PdfLayoutElement[] = [];
 
@@ -643,33 +781,42 @@ export function buildDocumentPdfLayout(
           y: totalsY,
         },
       );
-      const footerY = Math.min(totalsY - 60, 200);
-      // FR-026: invoices end with a payment block (amount, due date and the
-      // frozen collection method).
-      if (input.documentType === "invoice") {
-        elements.push({
-          kind: "text",
-          role: "payment",
-          text: paymentText(input),
-          x: PDF_MARGINS.left,
-          y: footerY,
-        });
-      }
-      // FR-005: no observations box at all when there are no notes.
       const notes = input.notes?.trim();
-      if (notes) {
-        elements.push({
-          kind: "text",
-          role: "notes",
-          text: `Observaciones\n${wrapText(notes).join("\n")}`,
-          x: input.documentType === "invoice" ? 310 : PDF_MARGINS.left,
-          y: footerY,
-        });
-      }
+      const boxes = layoutClosingBoxes(
+        // FR-026: invoices end with a payment block (amount, due date and the
+        // frozen collection method).
+        input.documentType === "invoice"
+          ? { role: "payment", heading: "Pago", lines: paymentLines(input) }
+          : null,
+        // FR-005: no observations box at all when there are no notes.
+        notes
+          ? { role: "notes", heading: "Observaciones", lines: wrapText(notes) }
+          : null,
+        totalsY,
+      );
+      elements.push(...boxes.lastPage);
+      extraPages = boxes.extraPages;
     }
 
-    elements.push(pageFooter(pageIndex + 1, pageCount));
     return { elements };
+  });
+
+  for (const boxes of extraPages) {
+    pages.push({
+      elements: [
+        {
+          kind: "text",
+          role: "document_number",
+          text: `${title} ${input.fullNumber}`,
+          x: PDF_PAGE_SIZE.width - PDF_MARGINS.right,
+          y: 790,
+        },
+        ...boxes,
+      ],
+    });
+  }
+  pages.forEach((page, index) => {
+    page.elements.push(pageFooter(index + 1, pages.length));
   });
 
   return {
