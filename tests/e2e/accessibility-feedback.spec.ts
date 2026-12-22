@@ -3,13 +3,12 @@ import { expect, type Page, test } from "@playwright/test";
 import postgres from "postgres";
 import { appOrigin, testEmail } from "./environment";
 import {
+  expectFeedback,
   registerVerifyAndSignIn,
   saveFiscalData,
   setCompanyPlan,
   withDatabase,
 } from "./helpers";
-
-const FEEDBACK_DEADLINE_MS = 100;
 
 function e2eDatabaseUrl(): string {
   const url = process.env.E2E_DATABASE_URL;
@@ -34,16 +33,6 @@ async function expectResponsive(page: Page): Promise<void> {
       ),
     )
     .toBe(true);
-}
-
-async function expectFeedbackWithin(
-  action: () => Promise<void>,
-  assertion: () => Promise<void>,
-): Promise<void> {
-  const startedAt = performance.now();
-  await action();
-  await assertion();
-  expect(performance.now() - startedAt).toBeLessThan(FEEDBACK_DEADLINE_MS);
 }
 
 async function verificationUrl(email: string): Promise<string> {
@@ -128,10 +117,7 @@ test("login, documents, settings and client detail pages are accessible, respons
   await page.getByLabel("Correo electrónico").fill(email);
   await page.getByLabel("Contraseña").fill(password);
   const loginButton = page.locator('form button[type="submit"]');
-  await expectFeedbackWithin(
-    () => loginButton.click(),
-    () => expect(loginButton).toHaveText("Procesando…", { timeout: 90 }),
-  );
+  await expectFeedback(loginButton, { text: "Procesando…" });
   await expect(page).toHaveURL(/\/documents$/);
   await page.unroute("**/api/auth/sign-in/email");
 
@@ -186,10 +172,7 @@ test("login, documents, settings and client detail pages are accessible, respons
   const archiveButton = page
     .getByRole("button")
     .filter({ hasText: /^(Archivar cliente|Guardando…)$/ });
-  await expectFeedbackWithin(
-    () => archiveButton.click(),
-    () => expect(archiveButton).toHaveText("Guardando…", { timeout: 90 }),
-  );
+  await expectFeedback(archiveButton, { text: "Guardando…" });
   await expect(page.getByText("Archivado")).toBeVisible();
   await page.unroute("**/api/v1/clients/*/archive");
   // The archive/restore button's colors animate (`transition-all`) between
@@ -265,10 +248,7 @@ test("v2 mutations give visible feedback within 100 ms under a delayed network",
   await page.goto("/exports");
   await slow("**/api/v1/exports");
   const exportButton = page.getByRole("button", { name: "Descargar Excel" });
-  await expectFeedbackWithin(
-    () => exportButton.click(),
-    () => expect(exportButton).toBeDisabled({ timeout: 90 }),
-  );
+  await expectFeedback(exportButton, { disabled: true });
   await page.unroute("**/api/v1/exports");
 
   // Import (catalog CSV upload).
@@ -280,10 +260,7 @@ test("v2 mutations give visible feedback within 100 ms under a delayed network",
   const analyze = page
     .getByRole("button")
     .filter({ hasText: /^(Analizar archivo|Subiendo…)$/ });
-  await expectFeedbackWithin(
-    () => analyze.click(),
-    () => expect(analyze).toHaveText("Subiendo…", { timeout: 90 }),
-  );
+  await expectFeedback(analyze, { text: "Subiendo…" });
   await page.unroute("**/api/v1/imports");
 
   // Advisor invitation.
@@ -294,10 +271,7 @@ test("v2 mutations give visible feedback within 100 ms under a delayed network",
   const invite = page
     .getByRole("button")
     .filter({ hasText: /^(Enviar invitación|Enviando…)$/ });
-  await expectFeedbackWithin(
-    () => invite.click(),
-    () => expect(invite).toHaveText("Enviando…", { timeout: 90 }),
-  );
+  await expectFeedback(invite, { text: "Enviando…" });
   await page.unroute("**/api/v1/advisor-access");
 
   // Quote → delivery note conversion.
@@ -334,10 +308,7 @@ test("v2 mutations give visible feedback within 100 ms under a delayed network",
   const convert = page
     .getByRole("button")
     .filter({ hasText: /^(Convertir en albarán|Convirtiendo…)$/ });
-  await expectFeedbackWithin(
-    () => convert.click(),
-    () => expect(convert).toHaveText("Convirtiendo…", { timeout: 90 }),
-  );
+  await expectFeedback(convert, { text: "Convirtiendo…" });
 });
 
 test("subscribe, invoice delivery notes and reconcile give visible feedback within 100 ms under a delayed network", async ({
@@ -375,10 +346,7 @@ test("subscribe, invoice delivery notes and reconcile give visible feedback with
     .getByRole("button")
     .filter({ hasText: /^(Contratar Esencial|Abriendo el pago…)$/ });
   await expect(subscribe).toBeVisible();
-  await expectFeedbackWithin(
-    () => subscribe.click(),
-    () => expect(subscribe).toHaveText("Abriendo el pago…", { timeout: 90 }),
-  );
+  await expectFeedback(subscribe, { text: "Abriendo el pago…" });
   await expect(subscribe).toHaveText("Contratar Esencial");
   await page.unroute("**/api/v1/billing/checkout");
 
@@ -422,10 +390,7 @@ test("subscribe, invoice delivery notes and reconcile give visible feedback with
   const invoice = page
     .getByRole("button")
     .filter({ hasText: /^(Facturar|Facturando…)$/ });
-  await expectFeedbackWithin(
-    () => invoice.click(),
-    () => expect(invoice).toHaveText("Facturando…", { timeout: 90 }),
-  );
+  await expectFeedback(invoice, { text: "Facturando…" });
   await expect(page).toHaveURL(/\/documents\/[0-9a-f-]+/);
   await page.unroute("**/api/v1/documents/invoice-delivery-notes");
 
@@ -475,11 +440,6 @@ test("subscribe, invoice delivery notes and reconcile give visible feedback with
     .first()
     .getByRole("button")
     .filter({ hasText: /^(Registrar cobro de|Registrando…)/ });
-  // Resolve the button before timing: the clock measures the app's feedback,
-  // not Playwright locating a list that just re-rendered after the import.
   await expect(reconcile).toBeEnabled();
-  await expectFeedbackWithin(
-    () => reconcile.click(),
-    () => expect(reconcile).toHaveText("Registrando…", { timeout: 90 }),
-  );
+  await expectFeedback(reconcile, { text: "Registrando…" });
 });

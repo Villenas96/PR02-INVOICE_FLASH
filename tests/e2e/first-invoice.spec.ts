@@ -4,11 +4,10 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import postgres from "postgres";
 import { appOrigin, testEmail } from "./environment";
-import { chooseLineTax } from "./helpers";
+import { chooseLineTax, expectFeedback } from "./helpers";
 
 const TEN_MINUTES_MS = 10 * 60 * 1_000;
 const TWO_MINUTES_MS = 2 * 60 * 1_000;
-const FEEDBACK_DEADLINE_MS = 100;
 
 function e2eDatabaseUrl(): string {
   const url = process.env.E2E_DATABASE_URL;
@@ -39,16 +38,6 @@ async function expectResponsive(page: Page): Promise<void> {
       ),
     )
     .toBe(true);
-}
-
-async function expectFeedbackWithin(
-  action: () => Promise<void>,
-  assertion: () => Promise<void>,
-): Promise<void> {
-  const startedAt = performance.now();
-  await action();
-  await assertion();
-  expect(performance.now() - startedAt).toBeLessThan(FEEDBACK_DEADLINE_MS);
 }
 
 async function verificationUrl(email: string): Promise<string> {
@@ -113,10 +102,7 @@ async function registerVerifyAndSignIn(page: Page): Promise<string> {
     response.url().endsWith("/api/auth/sign-up/email"),
   );
   const registerButton = page.locator('form button[type="submit"]');
-  await expectFeedbackWithin(
-    () => registerButton.click(),
-    () => expect(registerButton).toHaveText("Procesando…", { timeout: 90 }),
-  );
+  await expectFeedback(registerButton, { text: "Procesando…" });
   const signUpResponse = await signUpResponsePromise;
   expect(signUpResponse.status(), await signUpResponse.text()).toBe(200);
   await expect(page.getByText(/Revisa tu correo para verificar/)).toBeVisible();
@@ -169,10 +155,7 @@ async function configureCompany(page: Page, email: string): Promise<void> {
   const saveButton = page.locator(
     'section[aria-labelledby="company-profile-title"] button[type="submit"]',
   );
-  await expectFeedbackWithin(
-    () => saveButton.click(),
-    () => expect(saveButton).toHaveText("Guardando…", { timeout: 90 }),
-  );
+  await expectFeedback(saveButton, { text: "Guardando…" });
   await expect(page.getByText("Cambios guardados.")).toBeVisible();
   await page.unroute("**/api/v1/company");
   await expectAccessible(page);
@@ -222,10 +205,7 @@ async function saveIssueAndDownload(page: Page): Promise<void> {
     await route.continue();
   });
   const saveButton = page.locator('form button[type="submit"]');
-  await expectFeedbackWithin(
-    () => saveButton.click(),
-    () => expect(saveButton).toHaveText("Guardando borrador…", { timeout: 90 }),
-  );
+  await expectFeedback(saveButton, { text: "Guardando borrador…" });
   await expect(page).toHaveURL(/\/documents\/[0-9a-f-]+$/);
   await page.unroute("**/api/v1/documents");
 
@@ -236,10 +216,7 @@ async function saveIssueAndDownload(page: Page): Promise<void> {
   const issueButton = page.locator('button[type="button"]').filter({
     hasText: /^(Emitir factura|Emitiendo…)$/,
   });
-  await expectFeedbackWithin(
-    () => issueButton.click(),
-    () => expect(issueButton).toHaveText("Emitiendo…", { timeout: 90 }),
-  );
+  await expectFeedback(issueButton, { text: "Emitiendo…" });
   await expect(page.getByText("Emitida", { exact: true })).toBeVisible();
   await page.unroute("**/api/v1/documents/*/issue");
 
